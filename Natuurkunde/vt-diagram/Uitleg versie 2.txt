@@ -1,0 +1,69 @@
+Opdracht
+
+Kies een scène en bekijk het v,t-diagram. Gebruik de stapknoppen of Start om de beweging af te spelen. Pas de afspeelsnelheid aan of begin opnieuw.
+
+Wat leer je?
+
+Je herkent versnellen, constante snelheid en afremmen aan de vorm van de lijn in een v,t-diagram.
+
+Uitleg per stap
+
+Lift omhoog
+
+0 s · Begin
+De lift staat stil: 0 m/s. In het diagram is dat het punt (0,0).
+
+5 s · Versnellen
+Na 5 seconden gaat de lift 5 m/s: er kwam iedere seconde 1 m/s bij. De rechte stijgende lijn toont een constante versnelling.
+
+10 s · Versnellen
+Na 10 seconden is de snelheid 10 m/s. De versnelling bleef constant: 1 m/s².
+
+15, 20, 25, 30, 35, 40 en 45 s · Constante snelheid
+De lift gaat met een constante snelheid van 10 m/s verder. De snelheid verandert niet, dus de versnelling is 0.
+
+50 s · Afremmen
+Na 45 seconden remt de lift af. In 5 seconden neemt de snelheid met 5 m/s af: iedere seconde 1 m/s. De vertraging is 1 m/s².
+
+55 s · Stilstand
+De lift staat boven stil: de snelheid is 0 m/s. Het diagram toont eerst versnellen, dan constante snelheid en ten slotte vertragen.
+
+Skiër op de helling
+
+0 s · Begin
+De skiër staat stil: 0 km/h. In het diagram is dat het punt (0,0).
+
+1 s · Versnellen
+Na 1 seconde gaat de skiër 10 km/h: er kwam 10 km/h bij. De rechte stijgende lijn toont een constante versnelling.
+
+2, 3 en 4 s · Versnellen
+Na [tijd] is de snelheid [snelheid]. Iedere seconde komt er 10 km/h bij: de versnelling is constant. De stippen staan verder uit elkaar, want de skiër legt iedere seconde meer afstand af.
+
+De tijd en snelheid worden ingevuld volgens het actuele moment.
+
+5 s · Einde van het diagram
+Na 5 seconden gaat de skiër 50 km/h. Er kwam iedere seconde 10 km/h bij: de versnelling bleef constant. Het diagram stopt en de skiër skiet uit beeld, maar staat niet stil.
+
+Uitleg bij afspelen
+
+Lift omhoog
+
+0–10 s · Versnellen
+De lift versnelt omhoog: iedere seconde komt er 1 m/s bij. De stijgende lijn laat deze constante versnelling zien.
+
+10–45 s · Constante snelheid
+De lift gaat met 10 m/s omhoog. De snelheid blijft gelijk: de grafiek is horizontaal en de versnelling is 0.
+
+45–55 s · Afremmen
+De lift remt af: iedere seconde neemt de snelheid met 1 m/s af. De dalende lijn toont de constante vertraging van 1 m/s².
+
+55 s · Stilstand
+De lift staat boven stil: de snelheid is 0 m/s. Het diagram toont eerst versnellen, dan constante snelheid en ten slotte vertragen.
+
+Skiër op de helling
+
+0–5 s · Versnellen
+De skiër versnelt de helling af: iedere seconde komt er 10 km/h bij. De rechte stijgende lijn toont een constante versnelling. De stippen staan steeds verder uit elkaar.
+
+5 s · Einde van het diagram
+Na 5 seconden gaat de skiër 50 km/h. Het diagram stopt en de skiër skiet uit beeld, maar staat niet stil.

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f8fb">
+    <title>Kruistabel | Rekenruimte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
+    <link rel="stylesheet" href="../../../Gedeeld/toetsenbord.css">
+    <script defer src="../../../Gedeeld/js/toetsenbord.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <nav class="header-navigation" aria-label="Paginanavigatie">
+                <a class="brand" href="../index.html" aria-label="Terug naar de wiskundepagina">
+                    <span class="brand-mark" aria-hidden="true">△</span>
+                    <span>Rekenruimte <span class="brand-dot">.</span></span>
+                </a>
+                <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
+            </nav>
+            <p class="header-label">Kruistabel</p>
+        </div>
+    </header>
+
+    <main id="start" class="page-shell">
+        <section class="lesson-card" aria-label="Werken met de kruistabel">
+            <section id="work-area" class="work-area" aria-label="Kruistabel en uitwerking">
+                <article id="exercise-prompt" class="exercise-prompt" hidden>
+                    <p id="exercise-category" class="prompt-eyebrow"></p>
+                    <h2 id="exercise-title"></h2>
+                    <p id="exercise-description"></p>
+                </article>
+                <div id="blue-work-panel" class="blue-work-panel">
+                    <div class="preparation-display" aria-label="Voorberekening">
+                        <p id="preparation-explanation" class="preparation-explanation" hidden></p>
+                        <div id="preparation-equation" class="preparation-equation" aria-live="polite"></div>
+                    </div>
+                    <div class="cross-table" role="group" aria-label="Kruistabel met vier invulvakken">
+                        <div class="row-label row-label-first">
+                            <input id="row-label-1" class="row-label-input" type="text" autocomplete="off" aria-label="Eenheid bovenste rij">
+                        </div>
+                        <div class="cross-cell cross-cell-a1">
+                            <input id="cell-a1" class="cell-input" type="text" inputmode="decimal" autocomplete="off" aria-label="Waarde of vraagteken in cel A1">
+                        </div>
+                        <div class="cross-cell cross-cell-b1">
+                            <input id="cell-b1" class="cell-input" type="text" inputmode="decimal" autocomplete="off" aria-label="Waarde of vraagteken in cel B1">
+                        </div>
+                        <div class="row-label">
+                            <input id="row-label-2" class="row-label-input" type="text" autocomplete="off" aria-label="Eenheid onderste rij">
+                        </div>
+                        <div class="cross-cell cross-cell-a2">
+                            <input id="cell-a2" class="cell-input" type="text" inputmode="decimal" autocomplete="off" aria-label="Waarde of vraagteken in cel A2">
+                        </div>
+                        <div class="cross-cell cross-cell-b2">
+                            <input id="cell-b2" class="cell-input" type="text" inputmode="decimal" autocomplete="off" aria-label="Waarde of vraagteken in cel B2">
+                        </div>
+                        <svg class="diagonal-overlay" aria-hidden="true" focusable="false">
+                            <line id="diagonal-line" x1="0" y1="0" x2="0" y2="0"></line>
+                        </svg>
+                    </div>
+                    <div id="equation-panel" class="equation-panel" aria-live="polite" aria-atomic="true" hidden>
+                        <div id="equation" class="equation"></div>
+                        <p class="exercise-answer" hidden></p>
+                    </div>
+                </div>
+                <aside id="instruction-panel" class="instruction-panel" aria-live="polite" aria-atomic="true">
+                    <ol class="instruction-list">
+                        <li id="instruction-step-1" class="instruction-step">
+                            <span class="step-number">1</span>
+                            <p>Vul de tabel in, zet een vraagteken in het vakje dat overblijft.</p>
+                            <ol class="substep-list">
+                                <li id="preparation-step" class="instruction-step" hidden>
+                                    <span class="step-number">1a</span>
+                                    <p>Soms moet je waarden eerst uitrekenen.</p>
+                                </li>
+                            </ol>
+                        </li>
+                        <li id="instruction-step-2" class="instruction-step" hidden>
+                            <span class="step-number">2</span>
+                            <p>Maak de berekening als volgt:</p>
+                            <ol class="substep-list">
+                                <li id="instruction-step-3" class="instruction-step" hidden>
+                                    <span class="step-number">3</span>
+                                    <p>Schuin vermenigvuldigen.</p>
+                                </li>
+                                <li id="instruction-step-4" class="instruction-step" hidden>
+                                    <span class="step-number">4</span>
+                                    <p>Delen door ongebruikt getal.</p>
+                                </li>
+                            </ol>
+                        </li>
+                        <li id="instruction-step-5" class="instruction-step" hidden>
+                            <span class="step-number">5</span>
+                            <p>Reken uit.</p>
+                        </li>
+                        <li id="instruction-step-6" class="instruction-step" hidden>
+                            <span class="step-number">6</span>
+                            <p>Noteer je antwoord en let op de afronding.</p>
+                        </li>
+                    </ol>
+                </aside>
+            </section>
+        </section>
+    </main>
+
+    <nav class="step-controls" aria-label="Bediening">
+        <div class="shortcut-help"><button class="shortcut-help-button" type="button" data-shortcut="t" aria-describedby="keyboard-hint" aria-expanded="false"><span aria-hidden="true">⌨</span> Toetsenbord (T)</button><div id="keyboard-hint" class="shortcut-hint" role="tooltip">→ voor volgende stap<br>← voor vorige stap<br>P om te starten<br>R voor opnieuw<br>T voor toetsenborduitleg</div></div>
+        <div id="left-controls" class="control-group">
+            <button id="previous-button" class="button button-secondary" type="button" data-shortcut="ArrowLeft" disabled><span class="button-label-wide">Vorige (←)</span><span class="button-label-short">Vorige (←)</span></button>
+            <button id="next-button" class="button button-primary" type="button" data-shortcut="ArrowRight" disabled><span class="button-label-wide">Volgende (→)</span><span class="button-label-short">Volgende (→)</span></button>
+        </div>
+        <div id="center-controls" class="control-group">
+            <button id="assignments-mode-button" class="button button-primary assignment-mode-button" type="button" aria-pressed="false">Opdrachten</button>
+            <div id="assignment-controls" class="assignment-controls" hidden>
+                <div id="assignment-picker" class="assignment-picker">
+                    <div class="assignment-field">
+                        <select id="subject-select" aria-label="Kies een vak" disabled>
+                            <option value="">Laden...</option>
+                        </select>
+                    </div>
+                    <div class="assignment-field">
+                        <select id="exercise-select" aria-label="Kies een opdracht" disabled>
+                            <option value="">Kies eerst een vak</option>
+                        </select>
+                    </div>
+                    <p id="catalog-status" class="catalog-status" role="status" aria-live="polite"></p>
+                </div>
+                <div class="assignment-action-buttons">
+                    <button id="close-assignment-button" class="button button-secondary icon-button" type="button" aria-label="Opdracht sluiten" title="Opdracht sluiten">
+                        <svg class="control-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                            <path d="m6 6 12 12M18 6 6 18"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button id="restart-button" class="button button-secondary icon-button restart-button" type="button" data-shortcut="r" aria-label="Opnieuw" title="Opnieuw">
+            <svg class="control-icon restart-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                <path d="M20 11a8 8 0 0 0-14.9-4L3 9m0-5v5h5M4 13a8 8 0 0 0 14.9 4L21 15m0 5v-5h-5"></path>
+            </svg>
+        </button>
+        <div id="right-controls" class="control-group">
+            <button id="instructions-toggle-button" class="button button-secondary icon-button instructions-toggle-button" type="button" aria-label="Uitleg verbergen" aria-controls="instruction-panel" aria-pressed="true" title="Uitleg verbergen">
+                <svg class="control-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                    <path d="M8.25 8.5a3.75 3.75 0 1 1 6.25 2.8c-1.1 1-2.5 1.6-2.5 3.7M12 18v.01"></path>
+                </svg>
+            </button>
+            <div id="settings-control" class="settings-control">
+                <button id="settings-button" class="button button-secondary icon-button settings-button" type="button" aria-label="Instellingen" aria-controls="settings-menu" aria-expanded="false" title="Instellingen">
+                    <svg class="control-icon settings-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                        <path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h9m4 0h3"></path>
+                        <circle cx="15" cy="6" r="2"></circle>
+                        <circle cx="9" cy="12" r="2"></circle>
+                        <circle cx="15" cy="18" r="2"></circle>
+                    </svg>
+                </button>
+                <div id="settings-menu" class="settings-menu" role="group" aria-label="Instellingen" hidden>
+                    <div class="settings-option-row">
+                        <label class="switch-option" for="fraction-notation">
+                            <input id="fraction-notation" type="checkbox" role="switch" checked>
+                            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                            <span>Breuknotatie</span>
+                        </label>
+                        <span class="tooltip-wrap">
+                            <button class="info-button" type="button" aria-label="Uitleg over breuknotatie" aria-describedby="fraction-notation-tip">i</button>
+                            <span id="fraction-notation-tip" class="tooltip" role="tooltip">Met breuknotatie wordt delen met een breukstreep weergegeven, bijvoorbeeld \(\frac{3 \times 4}{8}\). Zet de schakelaar uit voor lijnnotatie: \(3 \times 4 : 8\).</span>
+                        </span>
+                    </div>
+                    <div class="settings-option-row">
+                        <label class="switch-option" for="table-labels">
+                            <input id="table-labels" type="checkbox" role="switch">
+                            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                            <span>Tabellabels</span>
+                        </label>
+                        <span class="tooltip-wrap">
+                            <button class="info-button" type="button" aria-label="Uitleg over tabellabels" aria-describedby="table-labels-tip">i</button>
+                            <span id="table-labels-tip" class="tooltip" role="tooltip">Zet Tabellabels aan om de eenheden voor de bovenste en onderste rij zelf in te vullen.</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <button id="swap-controls-button" class="button icon-button swap-controls-button" type="button" aria-label="Wissel plaats van de bedieningsknoppen" title="Wissel plaats van de bedieningsknoppen">
+                <span aria-hidden="true">⇄</span>
+            </button>
+        </div>
+    </nav>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="opgaven.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

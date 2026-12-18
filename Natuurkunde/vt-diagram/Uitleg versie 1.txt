@@ -1,0 +1,43 @@
+Opdracht
+
+Kies in de onderste balk een scène en ontdek het v,t-diagram. Je kunt de scènes stap voor stap laten lopen met de knop Stap vooruit. Of kies voor Start om de scène ineens af laten spelen. Daarbij kun je de afspeelsnelheid aanpassen. Klik op Opnieuw om de scène opnieuw te starten.
+
+Wat leer je?
+
+Je herkent versnellen, constante snelheid en afremmen aan de vorm van de lijn in een v-t-diagram.
+
+Lift omhoog
+
+0 s · Begin
+De lift staat stil. De snelheid is dus 0 m/s. Dat is in het diagram het punt (0,0).
+
+5 s · Versnellen
+Na 5 seconden heeft de lift al een snelheid van 5 m/s. Dus iedere seconde is er 1 m/s bíj gekomen. In het diagram is dat een rechte stijgende lijn: een constante versnelling.
+
+10 s · Versnellen
+Na 10 seconden is de snelheid 10 m/s. De constante versnelling van 1 m/s² is dus gebleven.
+
+15, 20, 25, 30, 35, 40 en 45 s · Constante snelheid
+De lift gaat nu verder met een snelheid van 10 m/s. De snelheid is dus constant. De snelheid verandert niet, dus de versnelling is 0.
+
+50 s · Afremmen
+Na 45 seconden gaat de lift afremmen. In 5 seconden tijd is de snelheid met 5 m/s afgenomen. Dus iedere seconde vertraagt de lift met 1 m/s. De vertraging is 1 m/s².
+
+55 s · Stilstand
+Deze vertraging blijft. Waardoor de lift nog eens 5 seconden later weer stil staat. Let op dat de lift niet terug naar beneden is. De snelheid is weer 0 m/s. Maar de lift is nu boven. Het diagram laat zien dat de snelheid van de lift eerst eenparig versnelt, dan constant is en dan weer eenparig vertraagt.
+
+Skiër op de helling
+
+0 s · Begin
+De skiër staat stil. De snelheid is dus 0 km/h. Dat is in het diagram het punt (0,0).
+
+1 s · Versnellen
+Na 1 seconde heeft de skiër een snelheid van 10 km/h. Er is dus in 1 seconde 10 km/h bij gekomen. In het diagram is dat een rechte stijgende lijn: een constante versnelling.
+
+2, 3 en 4 s · Versnellen
+Na [tijd] is de snelheid van de skiër [snelheid]. Iedere seconde komt er 10 km/h bij. De versnelling blijft dus constant. De stippen staan steeds verder uit elkaar: de skiër legt iedere seconde meer afstand af.
+
+De tijd en snelheid worden ingevuld volgens het actuele moment; dit geldt ook bij pauzeren tussen twee stappen.
+
+5 s · Einde van het diagram
+Na 5 seconden heeft de skiër een snelheid van 50 km/h. Er kwam iedere seconde 10 km/h bij: de versnelling bleef constant. De skiër gaat verder de helling af en skiet uit beeld. Het diagram stopt, maar de skiër staat niet stil.

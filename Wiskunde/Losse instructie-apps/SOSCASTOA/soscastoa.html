@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f8fb">
+    <meta name="description" content="Leer sinus, cosinus en tangens stap voor stap met uitleg en opdrachten.">
+    <title>Sinus, cosinus &amp; tangens | Rekenruimte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraph.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <nav class="header-navigation" aria-label="Paginanavigatie">
+                <a class="brand" href="../index.html" aria-label="Terug naar de wiskundepagina">
+                    <span class="brand-mark" aria-hidden="true">△</span>
+                    <span>Rekenruimte <span class="brand-dot">.</span></span>
+                </a>
+                <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
+            </nav>
+            <p class="header-label">Sinus, cosinus &amp; tangens</p>
+        </div>
+    </header>
+
+    <main id="start" class="page-shell">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">DRIEHOEKEN · STAP VOOR STAP</p>
+            <h1 id="page-title">Welke zijde of hoek zoek jij?</h1>
+            <p class="intro-copy">Met sinus, cosinus en tangens reken je in een rechthoekige driehoek een onbekende zijde of hoek uit.</p>
+        </section>
+
+        <section class="lesson-card" aria-labelledby="lesson-title">
+            <div class="lesson-heading">
+                <span class="lesson-icon" aria-hidden="true">i</span>
+                <div>
+                    <h2 id="lesson-title">Onthouden met SOS, CAS en TOA</h2>
+                    <p>Zo horen de verhoudingen bij elkaar.</p>
+                </div>
+            </div>
+            <div class="formula-grid">
+                <article class="formula-card">
+                    <h3>sinus <span>SOS</span></h3>
+                    <p class="formula">\(\text{sin}=\frac{\text{overstaand}}{\text{schuin}}\)</p>
+                </article>
+                <article class="formula-card">
+                    <h3>cosinus <span>CAS</span></h3>
+                    <p class="formula">\(\text{cos}=\frac{\text{aanliggend}}{\text{schuin}}\)</p>
+                </article>
+                <article class="formula-card">
+                    <h3>tangens <span>TOA</span></h3>
+                    <p class="formula">\(\text{tan}=\frac{\text{overstaand}}{\text{aanliggend}}\)</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="generator-card" aria-labelledby="generator-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DOCENTINSTELLINGEN</p>
+                    <h2 id="generator-title">Stel je opdracht samen</h2>
+                </div>
+                <span class="random-note">Niets aangevinkt? Dan kiest de app willekeurig.</span>
+            </div>
+            <div class="filter-grid">
+                <fieldset class="filter-group">
+                    <legend>Wat wordt gevraagd?</legend>
+                    <label class="check-option"><input type="checkbox" name="question-type" value="angle"> Een hoek</label>
+                    <label class="check-option"><input type="checkbox" name="question-type" value="side"> Een zijde</label>
+                </fieldset>
+                <fieldset class="filter-group">
+                    <legend>Welke verhouding?</legend>
+                    <label class="check-option"><input type="checkbox" name="ratio" value="sin"> Sinus</label>
+                    <label class="check-option"><input type="checkbox" name="ratio" value="cos"> Cosinus</label>
+                    <label class="check-option"><input type="checkbox" name="ratio" value="tan"> Tangens</label>
+                </fieldset>
+            </div>
+            <div class="generator-actions">
+                <button class="primary-button" id="new-task" type="button">
+                    <span aria-hidden="true">↻</span> Nieuwe opdracht
+                </button>
+                <p id="generator-status" class="status-message" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <nav class="mode-switch" role="tablist" aria-label="Kies de lesmodus">
+            <button id="explanation-mode" class="mode-button" type="button" role="tab" aria-selected="true" aria-controls="explanation-panel">Uitlegmodus</button>
+            <button id="practice-mode" class="mode-button" type="button" role="tab" aria-selected="false" aria-controls="practice-panel">Oefenmodus</button>
+        </nav>
+
+        <section class="task-layout" aria-label="Opdracht en driehoek">
+            <article class="task-card" aria-labelledby="task-title">
+                <h2 id="task-title">Je opdracht verschijnt hier</h2>
+                <p id="task-prompt" class="task-prompt">Klik op <strong>Nieuwe opdracht</strong> om te beginnen.</p>
+                <div id="explanation-panel" class="mode-panel" role="tabpanel" aria-labelledby="explanation-mode">
+                    <div class="guided-solution">
+                        <p class="eyebrow">STAP VOOR STAP</p>
+                        <div class="guided-column-headings" aria-hidden="true">
+                            <span>Berekening</span>
+                            <span>Toelichting</span>
+                        </div>
+                        <ol id="guided-steps" class="guided-steps"></ol>
+                    </div>
+                    <div class="step-navigation">
+                        <button class="secondary-button" id="previous-step" type="button">Vorige stap</button>
+                        <span id="step-counter" class="step-counter" aria-live="polite"></span>
+                        <button class="primary-button" id="next-step" type="button">Volgende stap</button>
+                    </div>
+                </div>
+                <div id="practice-panel" class="mode-panel" role="tabpanel" aria-labelledby="practice-mode" hidden>
+                    <div class="work-area">
+                        <div class="work-columns">
+                            <div class="work-column">
+                                <div class="work-column-heading">
+                                    <h3 class="work-label" id="work-text-label">Jouw uitwerking</h3>
+                                    <p class="work-hint">Typ hier je berekeningen en uitleg. Invoegen voegt een nieuwe regel toe.</p>
+                                </div>
+                                <div id="work-text" class="work-text" contenteditable="true" role="textbox" aria-labelledby="work-text-label" aria-multiline="true" spellcheck="false"></div>
+                                <div class="work-actions">
+                                    <button class="secondary-button" id="add-work-line" type="button">Nieuwe regel</button>
+                                    <button class="text-button" id="clear-work" type="button">Wis mijn uitwerking</button>
+                                </div>
+                            </div>
+                            <section class="calculator-area" aria-labelledby="calculator-title">
+                                <div class="work-column-heading">
+                                    <h3 id="calculator-title" class="work-label">Rekenveld</h3>
+                                    <p class="work-hint">Enter rekent uit; Ctrl+Enter voegt alles in op een nieuwe regel.</p>
+                                </div>
+                                <template id="calculator-field-template">
+                                    <math-field id="calculator-field" virtual-keyboard-mode="manual" smart-mode="false" aria-label="Rekenveld"></math-field>
+                                </template>
+                                <p id="math-field-status" class="answer-status" role="status" hidden>Het rekenveld kon niet worden geladen. Controleer je internetverbinding en vernieuw de pagina.</p>
+                                <div id="calculator-field-container"></div>
+                                <div class="work-actions">
+                                    <button class="secondary-button" id="insert-work" type="button" disabled>Invoegen</button>
+                                </div>
+                                <p id="calculation-status" class="answer-status" role="status" aria-live="polite"></p>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="triangle-card" aria-label="Rechthoekige driehoek">
+                <div id="triangle-board" class="jxgbox" role="img" aria-label="Rechthoekige driehoek met de gegevens van de opdracht"></div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Stap voor stap kom je er wel</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathlive@0.104.2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    <script src="math-workspace.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

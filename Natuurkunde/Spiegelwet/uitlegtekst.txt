@@ -1,0 +1,79 @@
+DE SPIEGELWET — UITLEGTEKST
+
+OPDRACHT
+Pope kijkt via de spiegel naar de kaars.
+
+Opdracht a
+Teken het spiegelbeeld van punt K.
+
+Opdracht b
+Teken de lichtstraal vanaf punt K naar het oog van Pope.
+
+Opdracht c
+Laat zien dat de spiegelwet klopt in jouw tekening.
+
+Instructie
+Gebruik de donkergroene knop onderin om de onderdelen a, b en c stap voor stap te laten tekenen. Per stap komt de juiste uitleg in het Uitlegveld onder de tekening.
+
+
+STARTSCHERM
+Titel: Hoe teken je een lichtstraal via de spiegel?
+Tekst: Volg de deelopdrachten links en bouw de tekening stap voor stap op.
+
+OPDRACHT a — STARTMOMENT
+Titel: Opdracht a gestart
+Tekst: We maken eerst opdracht a. Klik op Volgende om te zien hoe je het spiegelbeeld van punt K tekent.
+
+STAP a
+Titel: Spiegelbeeld van punt K
+Tekst: Teken het beeldpunt even ver achter de spiegel als K ervoor. Verbind beide punten met een stippellijn.
+
+
+OPDRACHT b — STARTMOMENT
+Titel: Opdracht b: lichtstraal van kaars naar oog
+Tekst: In opdracht b gaan we de lichtstraal van punt K naar het oog tekenen. Klik op Volgende om te zien hoe dat moet.
+
+Opdracht b Stap 1
+Titel: Kijklijn naar het spiegelbeeld
+Tekst: Teken eerst een stippellijn van het oog van Pope naar het spiegelbeeldpunt.
+
+Opdracht b Stap 2
+Titel: Snijpunt met de spiegel.
+Tekst: Markeer waar de kijklijn de spiegel raakt. Daar wordt het licht teruggekaatst.
+
+Opdracht b Stap 3
+Titel: De lichtstraal tekenen
+Tekst: Teken de lichtstraal van K via de spiegel naar het oog. De pijlen geven de lichtrichting aan.
+
+
+OPDRACHT c — STARTMOMENT
+Titel: Spiegelwet
+Tekst: Nu de lichtstraal is getekend, kunnen we controleren of de spiegelwet klopt in jouw tekening.
+
+Opdracht c Stap 1
+Titel: De normaal
+Tekst: Teken door het snijpunt een normaal: een lijn die loodrecht op de spiegel staat.
+
+Opdracht c Stap 2
+Titel: Hoek van inval en hoek van terugkaatsing
+Tekst: Markeer de hoeken van inval en terugkaatsing.
+
+Opdracht c Stap 3
+Titel: Meet de hoek van inval
+Tekst: Leg het middelpunt op het snijpunt en de lange zijde langs de normaal. Lees hoek i af.
+
+Opdracht c Stap 4
+Titel: Meet de hoek van inval
+Tekst: Leg het middelpunt op het snijpunt en de lange zijde langs de normaal. Lees hoek i af. De hoek van inval (i) is ongeveer 19°.
+
+Opdracht c Stap 5
+Titel: Meet de hoek van terugkaatsing
+Tekst: Draai de geodriehoek om en lees de hoek van terugkaatsing t af.
+
+Opdracht c Stap 6
+Titel: Meet de hoek van terugkaatsing
+Tekst: Draai de geodriehoek om en lees de hoek van terugkaatsing t af. De hoek van terugkaatsing (t) is ook ongeveer 19°.
+
+Opdracht c Stap 7
+Titel: Controleer de spiegelwet
+Tekst: De hoek van inval en de hoek van terugkaatsing zijn allebei ongeveer 19°. Ze zijn even groot: de spiegelwet klopt.

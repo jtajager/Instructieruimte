@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f8fb">
+    <meta name="description" content="Leer stap voor stap vergelijkingen lezen en terugrekenen.">
+    <title>Vergelijkingen lezen | Rekenruimte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
+    <link rel="stylesheet" href="../../../Gedeeld/toetsenbord.css">
+    <script defer src="../../../Gedeeld/js/toetsenbord.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <nav class="header-navigation" aria-label="Paginanavigatie">
+                <a class="brand" href="../index.html" aria-label="Terug naar de wiskundepagina">
+                    <span class="brand-mark" aria-hidden="true">△</span>
+                    <span>Rekenruimte <span class="brand-dot">.</span></span>
+                </a>
+                <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
+            </nav>
+            <p class="header-label">Vergelijkingen lezen</p>
+        </div>
+    </header>
+
+    <main id="start" class="page-shell">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Van rekensom naar vergelijking</p>
+            <h1 id="page-title">Vergelijkingen lezen</h1>
+            <p class="intro-copy">Wat doe je als je een getal nog niet weet? We ontdekken het stap voor stap. Druk steeds op de knop om verder te gaan.</p>
+        </section>
+
+        <section class="lesson" aria-label="Stapsgewijze uitleg">
+
+            <ol class="lesson-steps" id="lesson-steps" aria-label="Uitleg, stap voor stap">
+                <li class="lesson-step lesson-step-start">
+                    <div class="paired-step">
+                        <div class="equation-side equation-display">
+                            <div class="math-line" id="first-equation" aria-label="Drie plus vijf is">
+                                <span class="math-formula" data-fallback="3 + 5 =">\(3 + 5 =\)</span>
+                            </div>
+                        </div>
+                        <div class="equation-side equation-explanation">
+                            <p id="first-explanation">3 + 5 is een rekensom. Je kunt deze uitrekenen.</p>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="lesson-controls">
+                <div class="shortcut-help"><button class="shortcut-help-button" type="button" data-shortcut="t" aria-describedby="keyboard-hint" aria-expanded="false"><span aria-hidden="true">⌨</span> Toetsenbord (T)</button><div id="keyboard-hint" class="shortcut-hint" role="tooltip">→ voor volgende stap<br>← voor vorige stap<br>R voor opnieuw<br>T voor toetsenborduitleg</div></div>
+                <div class="controls-inner">
+                    <div class="part-picker">
+                        <label for="lesson-part">Onderdeel</label>
+                        <select id="lesson-part" aria-label="Ga naar onderdeel">
+                            <option value="0">1. rekenen</option>
+                            <option value="2">2. invulopdracht</option>
+                            <option value="5">3a. 'x' en pijlenketting +/-</option>
+                            <option value="14">3b. pijlenketting */:</option>
+                            <option value="23">3c. pijlenketting combi</option>
+                            <option value="36">4. oefenen met pijlenketting</option>
+                            <option value="37">5. balansmethode</option>
+                        </select>
+                    </div>
+                    <div class="control-buttons">
+                        <button class="button button-secondary" id="previous-step" type="button" data-shortcut="ArrowLeft" disabled>Terug (←)</button>
+                        <button class="button" id="next-step" type="button" data-shortcut="ArrowRight">Volgende stap (→)</button>
+                        <button class="button button-tertiary" id="restart" type="button" data-shortcut="r">Opnieuw (R)</button>
+                    </div>
+                </div>
+            </div>
+            <p class="visually-hidden" id="step-announcement" aria-live="polite" aria-atomic="true"></p>
+            <p class="render-warning" id="render-warning" role="status" hidden></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Stap voor stap kom je er wel</p>
+    </footer>
+</body>
+</html>

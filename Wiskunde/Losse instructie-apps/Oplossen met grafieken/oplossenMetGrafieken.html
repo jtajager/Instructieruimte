@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f8fb">
+    <title>Oplossen met grafieken</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <nav class="header-navigation" aria-label="Paginanavigatie">
+                <a class="brand" href="../index.html" aria-label="Terug naar de wiskundepagina">
+                    <span class="brand-mark" aria-hidden="true">△</span>
+                    <span>Rekenruimte <span class="brand-dot">.</span></span>
+                </a>
+                <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
+            </nav>
+            <p class="header-label">Oplossen met grafieken</p>
+        </div>
+    </header>
+
+    <main id="start" class="page-shell">
+        <section class="panel teacher-panel" aria-labelledby="teacher-title">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Voor de docent</p>
+                    <h1 id="teacher-title">Stel de opdracht samen</h1>
+                    <p class="teacher-help">Vul de context en twee volledige lineaire formules in. Bijvoorbeeld: Finn: Verdiensten (euro) = 8 + 5 × aantal uren (uur). Het label vóór de dubbele punt is optioneel. De grootheden en eenheden worden uit de formules gehaald.</p>
+                </div>
+            </div>
+            <div class="teacher-fields">
+                <label class="teacher-field teacher-context-field" for="teacher-context">Context
+                    <textarea id="teacher-context" rows="2">Twee kaarsen worden tegelijk aangestoken. Kaars A begint langer, maar brandt sneller op dan kaars B.</textarea>
+                </label>
+                <div class="teacher-formulas">
+                    <label class="teacher-field teacher-formula-field" for="teacher-formula-a">Formule A
+                        <input id="teacher-formula-a" type="text" value="Lengte (cm) = 30 - 2 × tijd (uur)" spellcheck="false">
+                    </label>
+                    <label class="teacher-field teacher-formula-field" for="teacher-formula-b">Formule B
+                        <input id="teacher-formula-b" type="text" value="Lengte (cm) = 24 - 1 × tijd (uur)" spellcheck="false">
+                    </label>
+                </div>
+            </div>
+            <div class="teacher-actions">
+                <button class="button" id="apply-assignment" type="button">Werk opdracht bij</button>
+                <p class="status-message" id="teacher-status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="panel assignment-panel" aria-labelledby="assignment-title">
+            <h2 id="assignment-title">Twee kaarsen</h2>
+            <p id="assignment-context">Twee kaarsen worden tegelijk aangestoken. Kaars A begint langer, maar brandt sneller op dan kaars B.</p>
+            <div class="formula-list" aria-label="Formules">
+                <p><span class="candle-key candle-a" data-name="a">A</span><span class="task-formula" data-formula="a"></span></p>
+                <p><span class="candle-key candle-b" data-name="b">B</span><span class="task-formula" data-formula="b"></span></p>
+            </div>
+        </section>
+
+        <div class="lesson-grid">
+            <div class="lesson-work">
+                <section class="panel tables-panel" aria-labelledby="tables-title">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">Stap 1</p>
+                            <h2 id="tables-title">Vul de tabellen in</h2>
+                        </div>
+                    </div>
+                    <div class="tables-grid">
+                        <div class="table-card" data-series="a">
+                            <h3><span class="candle-key candle-a" data-name="a">A</span></h3>
+                            <table>
+                                <caption class="visually-hidden">Waardentabel voor A</caption>
+                                <tbody>
+                                    <tr><th class="x-heading" scope="row">Tijd (uur)</th><td class="x-value" data-index="0">0</td><td class="x-value" data-index="1">6</td><td class="x-value" data-index="2">12</td></tr>
+                                    <tr>
+                                        <th class="y-heading" scope="row">Lengte (cm)</th>
+                                        <td><label class="visually-hidden" for="a-length-0">Waarde van kaars A op tijdstip 0</label><input id="a-length-0" class="table-input" type="text" inputmode="decimal" aria-label="Waarde van kaars A op tijdstip 0"></td>
+                                        <td><label class="visually-hidden" for="a-length-6">Waarde van kaars A op tijdstip 6</label><input id="a-length-6" class="table-input" type="text" inputmode="decimal" aria-label="Waarde van kaars A op tijdstip 6"></td>
+                                        <td><label class="visually-hidden" for="a-length-12">Waarde van kaars A op tijdstip 12</label><input id="a-length-12" class="table-input" type="text" inputmode="decimal" aria-label="Waarde van kaars A op tijdstip 12"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-card" data-series="b">
+                            <h3><span class="candle-key candle-b" data-name="b">B</span></h3>
+                            <table>
+                                <caption class="visually-hidden">Waardentabel voor B</caption>
+                                <tbody>
+                                    <tr><th class="x-heading" scope="row">Tijd (uur)</th><td class="x-value" data-index="0">0</td><td class="x-value" data-index="1">6</td><td class="x-value" data-index="2">12</td></tr>
+                                    <tr>
+                                        <th class="y-heading" scope="row">Lengte (cm)</th>
+                                        <td><label class="visually-hidden" for="b-length-0">Waarde van kaars B op tijdstip 0</label><input id="b-length-0" class="table-input" type="text" inputmode="decimal" aria-label="Waarde van kaars B op tijdstip 0"></td>
+                                        <td><label class="visually-hidden" for="b-length-6">Waarde van kaars B op tijdstip 6</label><input id="b-length-6" class="table-input" type="text" inputmode="decimal" aria-label="Waarde van kaars B op tijdstip 6"></td>
+                                        <td><label class="visually-hidden" for="b-length-12">Waarde van kaars B op tijdstip 12</label><input id="b-length-12" class="table-input" type="text" inputmode="decimal" aria-label="Waarde van kaars B op tijdstip 12"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel answer-panel" aria-labelledby="answer-title">
+                    <p class="eyebrow">Stap 3</p>
+                    <h2 id="answer-title">Beantwoord de vragen</h2>
+                    <div class="answer-content">
+                        <div class="answer-question">
+                            <label for="answer-hours" id="question-x">Na hoeveel uur zijn de kaarsen even lang?</label>
+                            <div class="answer-input-row">
+                                <input class="answer-input" id="answer-hours" type="number" inputmode="decimal" step="any">
+                                <span class="answer-unit" id="answer-x-unit">uur</span>
+                                <span class="answer-feedback" id="feedback-hours" aria-live="polite"></span>
+                            </div>
+                        </div>
+                        <div class="answer-question">
+                            <label for="answer-length" id="question-y">Hoe lang zijn de kaarsen dan?</label>
+                            <div class="answer-input-row">
+                                <input class="answer-input" id="answer-length" type="number" inputmode="decimal" step="any">
+                                <span class="answer-unit" id="answer-y-unit">cm</span>
+                                <span class="answer-feedback" id="feedback-length" aria-live="polite"></span>
+                            </div>
+                        </div>
+                        <div class="check-work">
+                            <h3>Controleer je antwoord met een berekening</h3>
+                            <div class="answer-fields control-fields">
+                                <div class="calculation-entry">
+                                    <label class="visually-hidden calculation-label" for="calculation-a">Berekening voor A</label>
+                                    <span class="candle-key candle-a" data-name-short="a">A</span>
+                                    <div class="calculation-box">
+                                        <input class="calculation-input" id="calculation-a" type="text" inputmode="text" autocomplete="off" placeholder="Berekening">
+                                        <output class="calculation-result" id="result-a" aria-live="polite"></output>
+                                    </div>
+                                </div>
+                                <div class="calculation-entry">
+                                    <label class="visually-hidden calculation-label" for="calculation-b">Berekening voor B</label>
+                                    <span class="candle-key candle-b" data-name-short="b">B</span>
+                                    <div class="calculation-box">
+                                        <input class="calculation-input" id="calculation-b" type="text" inputmode="text" autocomplete="off" placeholder="Berekening">
+                                        <output class="calculation-result" id="result-b" aria-live="polite"></output>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <label class="visually-hidden" for="answer-text">Toelichting bij je antwoord</label>
+                        <textarea id="answer-text" rows="3" placeholder="Typ hier je antwoord"></textarea>
+                    </div>
+                </section>
+            </div>
+
+            <section class="panel graph-panel" aria-labelledby="graph-title">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Stap 2</p>
+                        <h2 id="graph-title">Teken de grafieken</h2>
+                    </div>
+                </div>
+                <span class="visually-hidden x-axis-label">Tijd (uur)</span>
+                <span class="visually-hidden y-axis-label">Lengte (cm)</span>
+                <div class="chart-wrap">
+                    <canvas id="candle-chart" role="img" aria-label="Assenstelsel voor de lengte van de kaarsen in de tijd"></canvas>
+                </div>
+                <ul class="chart-legend" aria-label="Legenda">
+                    <li><span class="legend-line legend-a"></span><span data-name="a">A</span></li>
+                    <li><span class="legend-line legend-b"></span><span data-name="b">B</span></li>
+                </ul>
+                <div class="plot-controls" role="group" aria-label="Kies een formule om punten voor te tekenen">
+                    <button class="button button-secondary series-select active" type="button" data-series="a" aria-pressed="true">Punten A</button>
+                    <button class="button button-secondary series-select" type="button" data-series="b" aria-pressed="false">Punten B</button>
+                    <button class="button" id="draw-line" type="button" disabled>Teken een rechte lijn</button>
+                    <button class="button button-quiet" id="clear-points" type="button">Wis punten</button>
+                </div>
+                <p class="chart-status" id="chart-status" aria-live="polite"></p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Stap voor stap kom je er wel</p>
+    </footer>
+</body>
+</html>

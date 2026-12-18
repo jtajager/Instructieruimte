@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f8fb">
+    <meta name="description" content="Los stap voor stap een vergelijking op met de balansmethode.">
+    <title>De balansmethode | Rekenruimte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
+    <link rel="stylesheet" href="../../../Gedeeld/toetsenbord.css">
+    <script defer src="../../../Gedeeld/js/toetsenbord.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <nav class="header-navigation" aria-label="Paginanavigatie">
+                <a class="brand" href="../index.html" aria-label="Terug naar de wiskundepagina">
+                    <span class="brand-mark" aria-hidden="true">△</span>
+                    <span>Rekenruimte <span class="brand-dot">.</span></span>
+                </a>
+                <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
+            </nav>
+            <h1 class="header-label" id="page-title">De balansmethode</h1>
+        </div>
+    </header>
+
+    <main id="start" class="page-shell">
+        <section class="instruction-section">
+            <div class="instruction-layout">
+                <section class="instruction-card assignment-card" aria-labelledby="assignment-title">
+                    <h3 id="assignment-title">Opdracht</h3>
+                    <form id="equation-form" class="equation-form" novalidate>
+                        <label for="equation-input">Voer een lineaire vergelijking in</label>
+                        <p id="equation-help" class="equation-help">Bijvoorbeeld 2x + 20 = 3x + 14. Gebruik x, +, − en getallen; zonder haakjes.</p>
+                        <div class="equation-entry">
+                            <input id="equation-input" name="equation" type="text" value="2x + 20 = 3x + 14" maxlength="200" autocomplete="off" spellcheck="false" aria-describedby="equation-help equation-message">
+                            <button class="button" type="submit">Los op</button>
+                        </div>
+                        <p id="equation-message" class="equation-message" aria-live="polite"></p>
+                    </form>
+                </section>
+                <aside class="instruction-card theory-card" aria-labelledby="theory-title" hidden>
+                    <h3 id="theory-title">Theorie: de balansmethode</h3>
+                    <fieldset class="strategy-choice">
+                        <legend>Welke x-term haal je weg?</legend>
+                        <label><input type="radio" name="x-term-strategy" value="right" checked> Altijd de x-term rechts</label>
+                        <label><input type="radio" name="x-term-strategy" value="smallest"> De kleinste x-term</label>
+                    </fieldset>
+                    <div class="theory-step">
+                        <h4>1. Bedenk de bewerking</h4>
+                        <div class="theory-point theory-subpoint" data-theory="operation-a">
+                            <p><strong>a.</strong> Haal een x-term weg. <span class="strategy-description">Trek de x-term rechts van beide kanten af.</span></p>
+                        </div>
+                        <div class="theory-point theory-subpoint" data-theory="operation-b">
+                            <p><strong>b.</strong> Haal de losse waarde weg aan de kant waar het deel met <strong>x</strong> staat.</p>
+                        </div>
+                        <div class="theory-point theory-subpoint" data-theory="operation-c">
+                            <p><strong>c.</strong> Deel door het getal voor de <strong>x</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="theory-point" data-theory="balance">
+                        <h4>2. Houd de balans</h4>
+                        <p>Noteer dezelfde bewerking ook aan de andere kant. Zo blijft de vergelijking in balans.</p>
+                    </div>
+                    <div class="theory-point" data-theory="calculate">
+                        <h4>3. Reken uit</h4>
+                        <p>Reken beide kanten uit en schrijf de nieuwe vergelijking op.</p>
+                    </div>
+                </aside>
+                <section class="instruction-card explanation-card" aria-labelledby="explanation-title" hidden>
+                    <h3 id="explanation-title" tabindex="-1">Los op: 2x + 20 = 3x + 14</h3>
+                    <p id="explanation-caption">We willen <strong>x</strong> alleen krijgen. Bekijk elke stap en let op de bewerking onder beide kanten.</p>
+                    <div class="written-work" id="explanation-history" aria-label="Uitwerking van de vergelijking" aria-live="polite">\(2x + 20 = 3x + 14\)</div>
+                    <p class="step-instruction" id="step-instruction">Begin met de vergelijking. We halen straks eerst een x-term weg.</p>
+                </section>
+                <div class="step-controls" hidden>
+                    <div class="shortcut-help"><button class="shortcut-help-button" type="button" data-shortcut="t" aria-describedby="keyboard-hint" aria-expanded="false"><span aria-hidden="true">⌨</span> Toetsenbord (T)</button><div id="keyboard-hint" class="shortcut-hint" role="tooltip">→ voor volgende stap<br>← voor vorige stap<br>R voor opnieuw<br>G voor nieuwe opdracht<br>T voor toetsenborduitleg</div></div>
+                    <button class="button button-secondary" id="explanation-back" type="button" data-shortcut="ArrowLeft" disabled>Vorige (←)</button>
+                    <button class="button" id="explanation-next" type="button" data-shortcut="ArrowRight">Volgende stap (→)</button>
+                    <button class="button button-secondary" id="explanation-reset" type="button" data-shortcut="r" disabled>Opnieuw (R)</button>
+                    <button class="button button-secondary" id="new-assignment" type="button" data-shortcut="g" hidden>Nieuwe opdracht (G)</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

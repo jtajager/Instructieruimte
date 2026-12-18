@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbfaf6">
+    <title>Live-diagram | Natuurkunde</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../Gedeeld/navigation.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <nav class="header-navigation" aria-label="Paginanavigatie">
+                <a class="brand" href="../index.html" aria-label="Terug naar de natuurkundepagina">
+                <span class="brand-mark" aria-hidden="true">↗</span>
+                    <span>Natuurkunderuimte <span class="brand-dot">.</span></span>
+                </a>
+                <a class="instructieruimte-link" href="../../index.html">Instructieruimte</a>
+            </nav>
+            <p class="header-label">Beweging in beeld</p>
+        </div>
+    </header>
+
+    <main id="start" class="page-shell">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Natuurkunde · 2 vwo</p>
+            <h1 id="page-title">Van beweging naar diagram</h1>
+            <p class="intro-text">Kijk hoe de plaats van de auto verandert en ontdek wat je daaraan ziet in een plaats-tijd-diagram.</p>
+        </section>
+
+        <section class="learning-goals" aria-labelledby="learning-goals-title">
+            <h2 id="learning-goals-title">Kerndoelen</h2>
+            <div class="learning-goals-content">
+                <div>
+                    <h3>Kerndoel 32 · Theorieën en modellen</h3>
+                    <p>De leerling leert te werken met theorieën en modellen door onderzoek te doen naar natuurkundige en scheikundige verschijnselen, waaronder beweging.</p>
+                </div>
+                <div>
+                    <h3>Bijpassend tussendoel · Kracht en beweging</h3>
+                    <p>Eenparige beweging onderscheiden van versnelde en vertraagde beweging en dit toelichten met x-t-diagrammen.</p>
+                </div>
+                <p class="learning-goals-application">In deze app onderzoek je hoe de beweging van een auto zichtbaar wordt in x-t-, v-t- en a-t-diagrammen.</p>
+            </div>
+        </section>
+
+        <section class="lesson-card" aria-label="Interactieve beweging en plaats-tijd-diagram">
+            <div class="lesson-toolbar">
+                <div class="info-wrap">
+                    <button class="info-button" type="button" aria-label="Kies een beweging, verander eventueel de waarden, kies welke diagrammen je wilt zien en start de animatie. Gebruik de startknop om te starten, de pijlknop om stap voor stap uit te voeren en de herstartknop om opnieuw te beginnen." data-tooltip="Kies een beweging, verander eventueel de waarden, kies welke diagrammen je wilt zien en start de animatie. Gebruik de startknop (▶) om te starten. Gebruik ↷ om stap voor stap uit te voeren. Met ↻ kun je de animatie opnieuw beginnen. Let op: bij sommige waarden voor t kan er een onnatuurlijke verdeling op de tijd-assen van de diagrammen ontstaan.">i</button>
+                </div>
+            </div>
+
+            <div class="visual-grid">
+                <section class="visual-panel motion-panel" aria-label="Bediening en weergave van de beweging">
+                    <div class="controls" aria-label="Bediening van de beweging">
+                        <div class="movement-picker">
+                            <label for="movement">Beweging</label>
+                            <select id="movement">
+                                <option value="constant">Constante snelheid</option>
+                                <option value="accelerating">Eenparige versnelling</option>
+                                <option value="decelerating">Eenparige vertraging</option>
+                            </select>
+                        </div>
+                        <div class="movement-parameters" id="constant-parameters">
+                            <label for="constant-speed">v =</label>
+                            <input id="constant-speed" type="number" min="0" max="500" step="0.1" value="8" inputmode="decimal">
+                            <span>m/s over t =</span>
+                            <input id="constant-duration" type="number" min="0.1" max="120" step="0.1" value="10" inputmode="decimal">
+                            <span>s</span>
+                        </div>
+                        <div class="movement-parameters" id="accelerating-parameters" hidden>
+                            <label for="accelerating-start-speed">Van v<sub>start</sub> =</label>
+                            <input id="accelerating-start-speed" type="number" min="0" max="500" step="0.1" value="0" inputmode="decimal">
+                            <span>m/s naar v<sub>eind</sub> =</span>
+                            <input id="accelerating-end-speed" type="number" min="0" max="500" step="0.1" value="8" inputmode="decimal">
+                            <span>m/s in t =</span>
+                            <input id="accelerating-duration" type="number" min="0.1" max="120" step="0.1" value="10" inputmode="decimal">
+                            <span>s</span>
+                        </div>
+                        <div class="movement-parameters" id="decelerating-parameters" hidden>
+                            <label for="decelerating-start-speed">Van v<sub>start</sub> =</label>
+                            <input id="decelerating-start-speed" type="number" min="0" max="500" step="0.1" value="8" inputmode="decimal">
+                            <span>m/s naar v<sub>eind</sub> =</span>
+                            <input id="decelerating-end-speed" type="number" min="0" max="500" step="0.1" value="0" inputmode="decimal">
+                            <span>m/s in t =</span>
+                            <input id="decelerating-duration" type="number" min="0.1" max="120" step="0.1" value="10" inputmode="decimal">
+                            <span>s</span>
+                        </div>
+                        <p class="parameter-error" id="parameter-error" role="alert" hidden></p>
+                    </div>
+                    <fieldset class="diagram-toggles">
+                        <legend>Diagrammen</legend>
+                        <label><input id="show-position" type="checkbox" checked> x-t-diagram</label>
+                        <label><input id="show-velocity" type="checkbox" checked> v-t-diagram</label>
+                        <label><input id="show-acceleration" type="checkbox" checked> a-t-diagram</label>
+                    </fieldset>
+                    <div class="playback-controls" aria-label="Afspelen en opnieuw beginnen">
+                        <button class="button button-primary" id="start-button" type="button" aria-label="Start" aria-pressed="false">
+                            <span id="start-icon" class="player-icon player-icon-play" aria-hidden="true"></span>
+                        </button>
+                        <button class="button button-secondary" id="step-button" type="button" aria-label="Een stap vooruit" title="Een stap vooruit">
+                            <span aria-hidden="true">↷</span>
+                        </button>
+                        <button class="button button-secondary" id="reset-button" type="button" aria-label="Stop en opnieuw beginnen" title="Stop en opnieuw beginnen">
+                            <span aria-hidden="true">↻</span>
+                        </button>
+                    </div>
+                    <div class="road-scene">
+                        <div class="road-labels" aria-hidden="true">
+                            <span>0 m</span>
+                            <span id="road-distance">80 m</span>
+                        </div>
+                        <div class="road" id="road" aria-label="De auto rijdt van links naar rechts over de baan">
+                            <span class="road-start" aria-hidden="true"></span>
+                            <span class="road-finish" aria-hidden="true"></span>
+                            <span class="road-stamps" id="road-stamps" aria-hidden="true"></span>
+                            <span class="car" id="car" aria-hidden="true">
+                                <span class="car-visual">🚙</span>
+                                <span class="car-dot"></span>
+                            </span>
+                        </div>
+                        <p class="road-caption">Start <span aria-hidden="true">→</span> finish</p>
+                        <p class="road-time-note">Tijd tussen twee rode stippen is <span id="road-stamp-interval">1,0</span> s.</p>
+                    </div>
+                </section>
+
+                <section class="visual-panel chart-panel" aria-label="Bewegingsdiagrammen">
+                    <div class="diagram-grid" id="diagram-grid" data-visible-count="3">
+                        <section class="diagram-card" id="position-diagram" aria-labelledby="position-title">
+                            <div class="panel-heading">
+                                <h2 id="position-title">x-t-diagram</h2>
+                                <div class="diagram-readouts" aria-label="Actuele tijd en plaats" aria-live="polite" aria-atomic="true">
+                                    <div class="diagram-readout diagram-readout-time"><span>Tijd</span><strong class="time-value">0,0 <span>s</span></strong></div>
+                                    <div class="diagram-readout diagram-readout-position" id="position-readout"><span>Plaats</span><strong id="position-value">0,0 <span>m</span></strong></div>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="position-chart" role="img" aria-label="Live x-t-diagram: t (s) op de horizontale as en s (m) op de verticale as"></canvas>
+                            </div>
+                        </section>
+                        <section class="diagram-card" id="velocity-diagram" aria-labelledby="velocity-title">
+                            <div class="panel-heading">
+                                <h2 id="velocity-title">v-t-diagram</h2>
+                                <div class="diagram-readouts" aria-label="Actuele tijd en snelheid" aria-live="polite" aria-atomic="true">
+                                    <div class="diagram-readout diagram-readout-time"><span>Tijd</span><strong class="time-value">0,0 <span>s</span></strong></div>
+                                    <div class="diagram-readout diagram-readout-velocity" id="velocity-readout"><span>Snelheid</span><strong id="velocity-value">8,0 <span>m/s</span></strong></div>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="velocity-chart" role="img" aria-label="Live v-t-diagram: t (s) op de horizontale as en v (m/s) op de verticale as"></canvas>
+                            </div>
+                        </section>
+                        <section class="diagram-card" id="acceleration-diagram" aria-labelledby="acceleration-title">
+                            <div class="panel-heading">
+                                <h2 id="acceleration-title">a-t-diagram</h2>
+                                <div class="diagram-readouts" aria-label="Actuele tijd en versnelling" aria-live="polite" aria-atomic="true">
+                                    <div class="diagram-readout diagram-readout-time"><span>Tijd</span><strong class="time-value">0,0 <span>s</span></strong></div>
+                                    <div class="diagram-readout diagram-readout-acceleration" id="acceleration-readout"><span>Versnelling</span><strong id="acceleration-value">0,0 <span>m/s²</span></strong></div>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="acceleration-chart" role="img" aria-label="Live a-t-diagram: t (s) op de horizontale as en a (m/s²) op de verticale as"></canvas>
+                            </div>
+                        </section>
+                    </div>
+                    <p class="chart-hint" id="chart-status">Druk op Start voor een doorlopende beweging of gebruik ↷ om stap voor stap te bewegen.</p>
+                </section>
+            </div>
+
+            <section class="explanation" id="explanation" aria-live="polite" hidden>
+                <span class="explanation-icon" aria-hidden="true">✓</span>
+                <div>
+                    <h2 id="explanation-title">Wat zie je in het diagram?</h2>
+                    <p id="explanation-text"></p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Stap voor stap kom je er wel</p>
+    </footer>
+</body>
+</html>

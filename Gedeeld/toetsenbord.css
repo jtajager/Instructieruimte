@@ -1,0 +1,45 @@
+.shortcut-help {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    z-index: 1;
+}
+
+.shortcut-help-button {
+    min-height: 38px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--blue);
+    font: 700 0.85rem var(--font-body);
+    cursor: pointer;
+}
+
+.shortcut-help-button:focus-visible {
+    outline: 3px solid #78a8da;
+    outline-offset: 3px;
+}
+
+.shortcut-hint {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    display: none;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 4px 16px rgb(23 43 58 / 15%);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.shortcut-help-button:hover + .shortcut-hint,
+.shortcut-help-button:focus-visible + .shortcut-hint,
+.shortcut-help.is-open .shortcut-hint {
+    display: block;
+}

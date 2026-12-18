@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f8fb">
+    <meta name="description" content="Oefen de stelling van Pythagoras stap voor stap met een driehoek en invultabel.">
+    <title>De stelling van Pythagoras | Rekenruimte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraph.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <nav class="header-navigation" aria-label="Paginanavigatie">
+                <a class="brand" href="../index.html" aria-label="Terug naar de wiskundepagina">
+                    <span class="brand-mark" aria-hidden="true">△</span>
+                    <span>Rekenruimte <span class="brand-dot">.</span></span>
+                </a>
+                <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
+            </nav>
+            <p class="header-label">De stelling van Pythagoras</p>
+        </div>
+    </header>
+
+    <main id="start" class="page-shell">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">RECHTHOEKIGE DRIEHOEKEN · STAP VOOR STAP</p>
+            <h1 id="page-title">Reken met Pythagoras</h1>
+            <p class="intro-copy">In een rechthoekige driehoek geldt: de kwadraten van de rechthoekszijden zijn samen het kwadraat van de schuine zijde.</p>
+        </section>
+
+        <section class="teacher-card" aria-labelledby="teacher-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DOCENTMODULE</p>
+                    <h2 id="teacher-title">Stel de driehoek in</h2>
+                </div>
+                <p class="teacher-hint">Kies zelf de zijden of laat de app een opgave maken.</p>
+            </div>
+
+            <fieldset class="setting-group">
+                <legend>Hoe wil je de driehoek kiezen?</legend>
+                <div class="choice-row">
+                    <label class="choice-option">
+                        <input type="radio" name="setup-mode" value="generator" checked>
+                        <span>Genereer een driehoek</span>
+                    </label>
+                    <label class="choice-option">
+                        <input type="radio" name="setup-mode" value="manual">
+                        <span>Kies zelf de waarden</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset class="setting-group">
+                <legend>Welke uitwerkmethode wil je oefenen?</legend>
+                <div class="choice-row">
+                    <label class="choice-option">
+                        <input type="radio" name="work-method" value="work" checked>
+                        <span>Uitwerkmethode</span>
+                    </label>
+                    <label class="choice-option">
+                        <input type="radio" name="work-method" value="guided">
+                        <span>Stap-voor-stap-methode</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="setting-row">
+                <label class="field-label" for="unknown-side">Welke zijde moet worden berekend?</label>
+                <select id="unknown-side">
+                    <option value="hypotenuse">De schuine zijde (sz)</option>
+                    <option value="leg">Een rechthoekszijde (rhz)</option>
+                </select>
+            </div>
+
+            <div id="manual-settings" class="manual-settings" hidden>
+                <div class="manual-fields">
+                    <label class="field-label" for="known-first">
+                        <span id="first-side-label">Eerste rechthoekszijde</span>
+                        <input id="known-first" type="number" min="0.01" max="10000" step="any" inputmode="decimal" placeholder="Bijvoorbeeld 3">
+                    </label>
+                    <label class="field-label" for="known-second">
+                        <span id="second-side-label">Tweede rechthoekszijde</span>
+                        <input id="known-second" type="number" min="0.01" max="10000" step="any" inputmode="decimal" placeholder="Bijvoorbeeld 4">
+                    </label>
+                </div>
+                <p id="manual-hint" class="field-hint">Vul de twee rechthoekszijden in. De app berekent de schuine zijde.</p>
+                <button class="primary-button" id="make-manual-task" type="button">Maak de driehoek</button>
+            </div>
+
+            <div id="generator-settings" class="generator-settings">
+                <p id="generator-description" class="field-hint">De app kiest twee rechthoekszijden en berekent de schuine zijde.</p>
+                <div class="generator-options">
+                    <label class="field-label" for="generated-precision">
+                        Aantal decimalen
+                        <select id="generated-precision">
+                            <option value="1">1 decimaal</option>
+                            <option value="2" selected>2 decimalen</option>
+                        </select>
+                    </label>
+                    <label class="choice-option exact-option">
+                        <input id="exact-values" type="checkbox" checked>
+                        <span>Waarden komen precies uit</span>
+                    </label>
+                </div>
+                <button class="primary-button" id="new-task" type="button"><span aria-hidden="true">↻</span> Genereer driehoek</button>
+            </div>
+            <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="task-layout" aria-label="Uitwerking en driehoek">
+            <article class="work-card" aria-labelledby="work-title">
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">JOUW UITWERKING</p>
+                        <h2 id="work-title">Vul de tabel in</h2>
+                    </div>
+                    <span class="step-badge">1 · 2 · 3</span>
+                </div>
+                <p id="task-prompt" class="task-prompt">Kies de waarden in de docentmodule en maak een driehoek.</p>
+                <p id="guided-instruction" class="guided-instruction" role="status" aria-live="polite" hidden></p>
+                <div class="workbench">
+                    <div class="table-scroll">
+                        <table class="work-table">
+                            <caption class="visually-hidden">Invultabel voor de berekening met de stelling van Pythagoras</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Zijde</th>
+                                    <th scope="col" class="visually-hidden">Is gelijk aan</th>
+                                    <th scope="col">Berekening</th>
+                                </tr>
+                            </thead>
+                            <tbody id="work-rows"></tbody>
+                        </table>
+                    </div>
+                    <section class="calculator-card" aria-labelledby="calculator-title">
+                        <h3 id="calculator-title">Rekenmachine</h3>
+                        <p class="calculator-hint">Selecteer een uitkomst- of antwoordvak om een berekening in te voegen. De zijlabels, berekeningen en het plus- of minteken vul je zelf in.</p>
+                        <math-field id="calculator-field" class="math-input calculator-field" virtual-keyboard-mode="manual" smart-mode="false" aria-label="Rekenmachine-invoer"></math-field>
+                        <div class="calculator-actions">
+                            <button class="secondary-button" id="calculate-expression" type="button">Reken uit</button>
+                            <button class="primary-button" id="insert-expression" type="button">Invoegen</button>
+                        </div>
+                        <p id="calculator-status" class="calculator-status" role="status" aria-live="polite"></p>
+                    </section>
+                </div>
+                <div class="answer-line">
+                    <span id="answer-label">sz =</span>
+                    <math-field id="answer-input" class="math-input answer-math-field" virtual-keyboard-mode="manual" smart-mode="false" disabled aria-label="Rekenveld voor de onbekende zijde"></math-field>
+                </div>
+                <label id="final-answer-line" class="final-answer-line" hidden>
+                    <span>Noteer het antwoord met de juiste zijde en cm:</span>
+                    <input id="final-answer-input" class="math-input final-answer-input" type="text" autocomplete="off" spellcheck="false" aria-label="Eindantwoord met zijden en centimeters">
+                </label>
+                <div class="work-actions">
+                    <button class="primary-button" id="advance-step" type="button" disabled hidden>Volgende stap</button>
+                    <button class="primary-button" id="check-work" type="button" disabled>Controleer</button>
+                    <button class="secondary-button" id="show-solution" type="button" disabled>Toon uitwerking</button>
+                </div>
+                <p id="work-feedback" class="work-feedback" role="status" aria-live="polite"></p>
+            </article>
+
+            <article class="triangle-card" aria-labelledby="triangle-title">
+                <div class="card-heading triangle-heading">
+                    <div>
+                        <p class="eyebrow">DE DRIEHOEK</p>
+                        <h2 id="triangle-title">Bekijk de zijden</h2>
+                    </div>
+                </div>
+                <div id="triangle-board" class="jxgbox" role="img" aria-label="Rechthoekige driehoek met de gekozen zijden"></div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Stap voor stap kom je er wel</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.10.1/distrib/jsxgraphcore.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathlive@0.104.2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
