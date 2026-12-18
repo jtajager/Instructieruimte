@@ -11,6 +11,7 @@ const next = document.getElementById("next");
 const newExercise = document.getElementById("new-exercise");
 const controls = document.querySelector(".controls");
 const swapControls = document.getElementById("swap-controls");
+const swapControlsGroup = document.getElementById("swap-controls-group");
 const stepControls = document.querySelector(".step-controls");
 const stepStatus = document.getElementById("step-status");
 const boardFrame = document.querySelector(".board-frame");
@@ -273,7 +274,7 @@ next.addEventListener("click", () => {
 
 swapControls.addEventListener("click", () => {
     const mirrored = controls.classList.toggle("mirrored");
-    controls.insertBefore(mirrored ? stepControls : form, swapControls);
+    controls.insertBefore(mirrored ? stepControls : form, swapControlsGroup);
     controls.insertBefore(mirrored ? form : stepControls, stepStatus);
     swapControls.setAttribute("aria-pressed", String(mirrored));
 });

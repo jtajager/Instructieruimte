@@ -11,6 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../Gedeeld/navigation.css">
+    <link rel="stylesheet" href="../../Gedeeld/toetsenbord.css">
+    <script defer src="../../Gedeeld/js/toetsenbord.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
@@ -113,13 +115,19 @@
 
         <div class="control-bar" role="region" aria-label="Bediening van de animatie">
             <div class="playback-controls">
+                <div class="shortcut-help">
+                    <button class="shortcut-help-button" type="button" data-shortcut="t" aria-label="Toetsenbord openen (T)" aria-describedby="keyboard-hint" aria-expanded="false">
+                        <span aria-hidden="true">⌨</span><span class="shortcut-label">Toetsenbord</span><span>(T)</span>
+                    </button>
+                    <div id="keyboard-hint" class="shortcut-hint" role="tooltip">P om te starten, pauzeren of hervatten<br>Spatiebalk om te pauzeren of hervatten na de start<br>→ voor de volgende stap<br>← voor de vorige stap<br>R voor opnieuw<br>T voor toetsenborduitleg</div>
+                </div>
                 <div class="scene-picker">
                     <select id="scene" aria-label="Kies een scène">
                         <option value="lift">Lift omhoog</option>
                         <option value="skier">Skiër op de helling</option>
                     </select>
                 </div>
-                <button class="button button-primary" id="start-button" type="button">▶ Start</button>
+                <button class="button button-primary" id="start-button" type="button" data-shortcut="p">▶ Start (P)</button>
                 <div class="speed-picker">
                     <select id="playback-speed" aria-label="Afspeelsnelheid">
                         <option value="1">1x</option>
@@ -127,9 +135,9 @@
                         <option value="4">4x</option>
                     </select>
                 </div>
-                <button class="button button-secondary" id="back-button" type="button">↶ Stap achteruit</button>
-                <button class="button button-secondary" id="step-button" type="button">↷ Stap vooruit</button>
-                <button class="button button-secondary" id="reset-button" type="button">↻ Opnieuw</button>
+                <button class="button button-secondary" id="back-button" type="button" data-shortcut="ArrowLeft">Vorige stap (←)</button>
+                <button class="button button-secondary" id="step-button" type="button" data-shortcut="ArrowRight">Volgende stap (→)</button>
+                <button class="button button-secondary" id="reset-button" type="button" data-shortcut="r">↻ Opnieuw (R)</button>
             </div>
         </div>
     </main>

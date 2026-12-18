@@ -124,6 +124,7 @@ let elapsed = 0;
 let skierExitTime = 0;
 let running = false;
 let hasStarted = false;
+let playbackStarted = false;
 let automaticExplanation = false;
 let frame = null;
 let previousFrame = null;
@@ -337,8 +338,12 @@ function render() {
     startButton.disabled = !chart || finished;
     stepButton.disabled = !chart || running || elapsed >= scene.duration;
     backButton.disabled = !chart || running || elapsed <= 0;
-    startButton.textContent = running ? "❚❚ Pauze" : "▶ Start";
-    if (finished) status.textContent = "De scène is afgelopen. Ga terug met Stap achteruit of kies Opnieuw.";
+    startButton.textContent = running
+        ? "❚❚ Pauze (P / spatie)"
+        : playbackStarted
+            ? "▶ Hervatten (P / spatie)"
+            : "▶ Start (P)";
+    if (finished) status.textContent = "De scène is afgelopen. Ga terug met Vorige stap of kies Opnieuw.";
 }
 
 function pause() {
@@ -379,6 +384,7 @@ function reset() {
     elapsed = 0;
     skierExitTime = 0;
     hasStarted = false;
+    playbackStarted = false;
     automaticExplanation = false;
     lastExplanation = "";
     const scene = currentScene();
@@ -408,11 +414,12 @@ if (typeof Chart === "undefined") {
 startButton.addEventListener("click", () => {
     if (running) {
         pause();
-        status.textContent = "Gepauzeerd. Ga verder met Start of Stap vooruit.";
+        status.textContent = "Gepauzeerd. Ga verder met Hervatten of Volgende stap.";
         render();
         return;
     }
     hasStarted = true;
+    playbackStarted = true;
     automaticExplanation = true;
     running = true;
     previousFrame = null;
@@ -428,9 +435,10 @@ stepButton.addEventListener("click", () => {
     automaticExplanation = false;
     elapsed = Math.min(scene.duration, (Math.floor(elapsed / stepSize + 0.000001) + 1) * stepSize);
     status.textContent = stepSize === 1
-        ? "Stap vooruit: naar de volgende hele seconde."
-        : `Stap vooruit: naar de volgende stap van ${stepSize} seconden.`;
+        ? "Volgende stap: naar de volgende hele seconde."
+        : `Volgende stap: naar de volgende stap van ${stepSize} seconden.`;
     if (scene === scenes.skier && elapsed === scene.duration) {
+        playbackStarted = true;
         running = true;
         previousFrame = null;
         status.textContent = "De skiër skiet uit beeld; het diagram eindigt bij 5 seconden.";
@@ -445,12 +453,21 @@ backButton.addEventListener("click", () => {
     skierExitTime = 0;
     elapsed = Math.max(0, (Math.ceil(elapsed / stepSize - 0.000001) - 1) * stepSize);
     status.textContent = stepSize === 1
-        ? "Stap achteruit: naar de vorige hele seconde."
-        : `Stap achteruit: naar de vorige stap van ${stepSize} seconden.`;
+        ? "Vorige stap: naar de vorige hele seconde."
+        : `Vorige stap: naar de vorige stap van ${stepSize} seconden.`;
     render();
 });
 
 resetButton.addEventListener("click", reset);
+document.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.isComposing || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+    const target = event.target;
+    if (target instanceof Element && target.closest("input, textarea, select, math-field, [contenteditable]:not([contenteditable='false']), [role='textbox'], [role='combobox'], [role='slider']")) return;
+    if (event.code === "Space" && playbackStarted && !startButton.disabled) {
+        event.preventDefault();
+        startButton.click();
+    }
+});
 sceneSelect.addEventListener("change", reset);
 speedSelect.addEventListener("change", () => {
     if (running && previousFrame !== null) {

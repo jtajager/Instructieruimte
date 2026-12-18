@@ -659,7 +659,7 @@ a {
     left: 2.5vw;
     display: grid;
     width: 95vw;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 8px;
     padding: 8px;
@@ -677,15 +677,21 @@ a {
     gap: 8px;
 }
 
+.swap-controls-group {
+    flex: 0 0 auto;
+}
+
 .button-label-short {
     display: none;
 }
 
 #left-controls {
+    flex: 0 0 auto;
     justify-content: flex-start;
 }
 
 #right-controls {
+    flex: 0 0 auto;
     justify-content: flex-end;
 }
 
@@ -824,7 +830,7 @@ a {
     width: min(320px, calc(100vw - var(--settings-menu-left) - 24px));
 }
 
-@media (max-width: 650px) {
+@media (max-width: 800px) {
     .header-inner,
     .page-shell {
         width: 95%;
@@ -864,8 +870,13 @@ a {
     }
 
     #center-controls {
+        min-width: 0;
         order: 2;
         flex: 0 0 100%;
+    }
+
+    .step-controls.assignment-mode #center-controls {
+        flex: 0 0 auto;
     }
 
     #right-controls {

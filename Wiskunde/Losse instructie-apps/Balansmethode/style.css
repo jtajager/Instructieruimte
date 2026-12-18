@@ -593,6 +593,7 @@ a {
     bottom: 0;
     left: 0;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 10px;
@@ -602,6 +603,12 @@ a {
     background: rgb(255 255 255 / 96%);
     box-shadow: 0 -8px 24px rgb(29 43 58 / 8%);
     backdrop-filter: blur(10px);
+}
+
+.step-controls .shortcut-help {
+    position: relative;
+    bottom: auto;
+    left: auto;
 }
 
 .button {
@@ -661,9 +668,9 @@ a {
 
 .strategy-choice {
     display: grid;
-    gap: 8px;
-    margin: 0 0 14px;
-    padding: 12px 14px;
+    gap: 4px;
+    margin: 0 0 8px;
+    padding: 8px 12px;
     border: 1px solid #c8d8eb;
     border-radius: 13px;
     background: rgb(255 255 255 / 72%);
@@ -701,13 +708,13 @@ a {
 }
 
 .theory-step > h4 {
-    margin: 14px 0 7px;
+    margin: 8px 0 5px;
     font-size: 0.96rem;
 }
 
 .theory-point {
-    margin-top: 10px;
-    padding: 13px 14px;
+    margin-top: 6px;
+    padding: 8px 11px;
     border: 1px solid transparent;
     border-radius: 13px;
     background: rgb(255 255 255 / 62%);
@@ -715,8 +722,8 @@ a {
 }
 
 .theory-point.theory-subpoint {
-    margin-top: 6px;
-    padding: 9px 11px;
+    margin-top: 4px;
+    padding: 6px 11px;
 }
 
 .theory-point p {
@@ -786,9 +793,12 @@ a {
         border-radius: 16px;
     }
 
+    .page-shell.is-solving {
+        padding-bottom: calc(190px + env(safe-area-inset-bottom));
+    }
+
     .step-controls {
         gap: 7px;
-        flex-wrap: wrap;
         justify-content: center;
     }
 

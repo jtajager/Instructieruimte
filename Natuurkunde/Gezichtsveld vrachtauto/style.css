@@ -416,7 +416,10 @@ h1 {
 }
 
 .keyboard-help-button {
+    display: inline-flex;
     min-height: 38px;
+    align-items: center;
+    gap: 4px;
     padding: 6px 10px;
     border: 1px solid var(--border);
     border-radius: 9px;
@@ -429,6 +432,12 @@ h1 {
 .keyboard-help-button:focus-visible {
     outline: 3px solid var(--ink);
     outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+    .keyboard-help-label {
+        display: none;
+    }
 }
 
 .keyboard-hint {

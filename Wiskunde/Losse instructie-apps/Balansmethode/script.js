@@ -45,10 +45,7 @@ function updateExplanation() {
         : "Volg de bewerking onder de vergelijking en let op welke theorie oplicht.";
     explanationBack.disabled = explanationState.step === 0;
     explanationNext.disabled = isComplete;
-    explanationNext.hidden = isComplete;
     explanationReset.disabled = explanationState.step === 0;
-    explanationNext.textContent = explanationNext.disabled ? "Klaar!" : "Volgende stap (→)";
-    newAssignmentButton.hidden = !isComplete;
     setActiveTheory(snapshot.theory);
 }
 
@@ -192,7 +189,7 @@ newAssignmentButton.addEventListener("click", () => {
 function refreshStrategyText() {
     const isSmallest = document.querySelector('input[name="x-term-strategy"]:checked').value === "smallest";
     const description = isSmallest
-        ? "Vergelijk de coëfficiënten vóór x mét hun teken. Trek de kleinste coëfficiënt van beide kanten af, zodat de overblijvende x-coëfficiënt positief is."
+        ? "Vergelijk de getallen vóór x, mét hun teken. Trek de x-term met het kleinste getal van beide kanten af."
         : "Trek de x-term rechts van beide kanten af.";
     document.querySelectorAll(".strategy-description").forEach((element) => {
         element.textContent = description;

@@ -60,13 +60,15 @@ input[aria-invalid="true"] { border-color: #b83e3e; }
 .step-bar { position: sticky; z-index: 10; bottom: 0; padding: 12px 20px; padding-bottom: max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--surface); box-shadow: 0 -4px 20px rgb(29 43 58 / 8%); }
 .controls { display: grid; width: min(100%, 1200px); grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "sum swap steps"; margin-inline: auto; align-items: start; gap: 12px; }
 .controls.mirrored { grid-template-areas: "steps swap sum"; }
-.sum-controls { grid-area: sum; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sum-controls { grid-area: sum; display: flex; min-width: 0; flex-wrap: nowrap; align-items: center; gap: 8px; }
+.sum-controls > input { width: 0; min-width: 90px; flex: 1 1 150px; }
 .exercise-controls { display: flex; align-items: center; gap: 8px; }
 .controls.mirrored .sum-controls { justify-content: flex-end; }
 .sum-controls .error { flex-basis: 100%; margin-top: 0; font-size: .85rem; }
 .step-controls { grid-area: steps; display: flex; justify-content: flex-end; gap: 8px; }
 .controls.mirrored .step-controls { justify-content: flex-start; }
-#swap-controls { grid-area: swap; justify-self: center; }
+.swap-controls-group { grid-area: swap; display: flex; align-items: center; gap: 8px; justify-self: center; }
+.controls .shortcut-help-button { min-width: 38px; padding-inline: 6px; }
 .icon-button { width: 47px; min-width: 47px; padding: 0; font-family: var(--font-heading); font-size: 1.15rem; }
 .swap-icon { font-size: 1.35rem; font-weight: 700; }
 .info { position: relative; }
@@ -82,14 +84,35 @@ input[aria-invalid="true"] { border-color: #b83e3e; }
     .lesson-card { padding: 23px 20px; }
 }
 @media (max-width: 1100px) {
-    .controls { grid-template-columns: 1fr; grid-template-areas: "sum" "swap" "steps"; }
-    .controls.mirrored { grid-template-areas: "steps" "swap" "sum"; }
-    .sum-controls input { flex: 1 1 90px; }
+    .controls { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "sum swap steps"; gap: 6px; }
+    .controls.mirrored { grid-template-areas: "steps swap sum"; }
+    .sum-controls { min-width: 0; flex-wrap: nowrap; gap: 5px; }
+    .sum-controls input { width: 0; min-width: 52px; flex: 1 1 70px; padding-inline: 8px; font-size: .9rem; }
+    .exercise-controls { gap: 5px; }
+    .exercise-controls .button { padding-inline: 7px; font-size: .75rem; }
+    .step-controls { min-width: 0; gap: 5px; }
+    .swap-controls-group { gap: 5px; }
     .info { position: static; }
     .info-panel { right: auto; bottom: calc(100% + 10px); left: 16px; width: min(320px, calc(100% - 32px)); }
 }
+@media (max-width: 850px) {
+    .mobile-hide { display: none; }
+    .sum-controls .button[type="submit"] { display: none; }
+    .controls .button { width: 38px; min-width: 38px; padding-inline: 4px; }
+    .sum-controls input { max-width: 70px; }
+    .exercise-controls { flex: 0 0 auto; flex-wrap: nowrap; }
+    .sum-controls { overflow: visible; }
+}
 @media (max-width: 450px) {
-    .step-bar { padding-inline: 16px; }
-    .controls .button { padding-inline: 10px; font-size: .85rem; }
+    .step-bar { padding-inline: 8px; }
+    .controls { grid-template-columns: auto auto auto; gap: 4px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+    .controls::-webkit-scrollbar { display: none; }
+    .controls .button { width: 34px; min-width: 34px; min-height: 38px; padding-inline: 4px; font-size: .8rem; }
+    .controls .shortcut-help-button { min-width: 34px; padding-inline: 3px; font-size: .72rem; }
+    .controls .icon-button { width: 34px; min-width: 34px; }
+    .sum-controls .button[type="submit"] { display: none; }
+    .exercise-controls { gap: 3px; }
+    .sum-controls input { min-width: 34px; max-width: 58px; padding-inline: 5px; font-size: .8rem; }
+    .step-controls .button { flex: 0 0 34px; }
     .formula.rewrite-view { font-size: clamp(1.25rem, 6vw, 1.7rem); }
 }

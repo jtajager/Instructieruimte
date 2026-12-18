@@ -1,12 +1,15 @@
 .shortcut-help {
-    position: absolute;
-    bottom: 100%;
-    left: 0;
+    position: relative;
     z-index: 1;
+    flex: 0 0 auto;
 }
 
 .shortcut-help-button {
+    display: inline-flex;
     min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
     padding: 6px 10px;
     border: 1px solid var(--border);
     border-radius: 9px;
@@ -19,6 +22,27 @@
 .shortcut-help-button:focus-visible {
     outline: 3px solid #78a8da;
     outline-offset: 3px;
+}
+
+.step-controls > .shortcut-help,
+.lesson-controls > .shortcut-help,
+.step-bar > .shortcut-help {
+    margin-right: auto;
+}
+
+.step-controls > .shortcut-help {
+    justify-self: start;
+}
+
+.lesson-controls {
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.lesson-controls > .shortcut-help + .controls-inner {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .shortcut-hint {
@@ -42,4 +66,32 @@
 .shortcut-help-button:focus-visible + .shortcut-hint,
 .shortcut-help.is-open .shortcut-hint {
     display: block;
+}
+
+@media (max-width: 850px) {
+    .shortcut-label {
+        display: none;
+    }
+
+    .shortcut-help-button {
+        min-width: 48px;
+        padding-inline: 8px;
+    }
+
+}
+
+@media (max-width: 650px) {
+    .lesson-controls {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .lesson-controls > .shortcut-help {
+        margin-right: 0;
+    }
+
+    .lesson-controls > .shortcut-help + .controls-inner {
+        width: 100%;
+    }
 }

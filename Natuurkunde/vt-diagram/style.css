@@ -37,6 +37,8 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: 1.3; }
 .scene-picker select, .speed-picker select { min-height: 44px; padding: 8px 12px; border: 1px solid #cbd6cc; border-radius: 9px; background: var(--surface); color: var(--ink); font: 600 1rem var(--font-body); }
 .control-bar { position: fixed; z-index: 10; right: 0; bottom: 0; left: 0; max-height: 50vh; overflow-y: auto; padding: 12px 24px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--surface); box-shadow: 0 -8px 24px rgb(23 43 58 / 10%); }
 .playback-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 9px; width: min(100%, 1240px); margin-inline: auto; }
+.control-bar .shortcut-help { align-self: end; margin-right: auto; }
+.control-bar .shortcut-help-button { color: var(--green); }
 .speed-picker { display: grid; gap: 3px; }
 .speed-picker label { color: var(--muted); font-size: 0.78rem; font-weight: 700; }
 .button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--green); border-radius: 9px; font: 700 0.9rem var(--font-body); cursor: pointer; }

@@ -6,6 +6,7 @@ const previousButton = document.getElementById("previous-button");
 const nextButton = document.getElementById("next-button");
 const restartButton = document.getElementById("restart-button");
 const swapControlsButton = document.getElementById("swap-controls-button");
+const swapControlsGroup = document.getElementById("swap-controls-group");
 const settingsControl = document.getElementById("settings-control");
 const settingsButton = document.getElementById("settings-button");
 const settingsMenu = document.getElementById("settings-menu");
@@ -360,7 +361,7 @@ function positionSettingsMenu() {
 
 function updateControlLayout() {
     const leftButtons = controlsSwapped
-        ? [swapControlsButton]
+        ? [swapControlsGroup]
         : [
             previousButton,
             nextButton,
@@ -376,8 +377,9 @@ function updateControlLayout() {
             previousButton,
             nextButton
         ]
-        : [swapControlsButton];
+        : [swapControlsGroup];
     stepControls.classList.toggle("is-swapped", controlsSwapped);
+    stepControls.classList.toggle("assignment-mode", currentMode === "assignments");
     assignmentsModeButton.hidden = currentMode === "assignments";
     assignmentControls.hidden = currentMode !== "assignments";
     leftControls.replaceChildren(...leftButtons);
@@ -408,9 +410,9 @@ function updateNextButtonLabel() {
     const start = currentMode === "assignments"
         && currentStep === 1
         && !exerciseStarted;
-    nextButton.querySelector(".button-label-wide").textContent = start ? "Start (P / →)" : "Volgende (→)";
-    nextButton.querySelector(".button-label-short").textContent = start ? "Start (P / →)" : "Volgende (→)";
-    nextButton.dataset.shortcut = start ? "ArrowRight p" : "ArrowRight";
+    nextButton.querySelector(".button-label-wide").textContent = start ? "Start (→)" : "Volgende (→)";
+    nextButton.querySelector(".button-label-short").textContent = start ? "Start (→)" : "Volgende (→)";
+    nextButton.dataset.shortcut = "ArrowRight";
 }
 
 function populateAssignmentOptions() {
