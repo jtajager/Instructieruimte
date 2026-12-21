@@ -1,3 +1,4 @@
+const mathColor = (tokenName) => getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
 const config = {
     title: "Lengte vergelijken",
     context: "Twee kaarsen worden tegelijk aangestoken. Kaars A begint langer, maar brandt sneller op dan kaars B.",
@@ -17,8 +18,8 @@ const config = {
 };
 
 const candles = {
-    a: { name: "A", formula: "Lengte (cm) = 30 - 2 × tijd (uur)", color: "#bd6548", points: [], line: [], equation: { slope: -2, intercept: 30 } },
-    b: { name: "B", formula: "Lengte (cm) = 24 - 1 × tijd (uur)", color: "#2764a5", points: [], line: [], equation: { slope: -1, intercept: 24 } },
+    a: { name: "A", formula: "Lengte (cm) = 30 - 2 × tijd (uur)", color: mathColor("--wiskunde-grafiek-contrast"), points: [], line: [], equation: { slope: -2, intercept: 30 } },
+    b: { name: "B", formula: "Lengte (cm) = 24 - 1 × tijd (uur)", color: mathColor("--wiskunde-blauw"), points: [], line: [], equation: { slope: -1, intercept: 24 } },
 };
 
 const chartStatus = document.querySelector("#chart-status");
@@ -427,7 +428,7 @@ function initializeChart() {
                 return;
             }
             ctx.save();
-            ctx.fillStyle = "#1d2b3a";
+            ctx.fillStyle = mathColor("--wiskunde-tekst");
             ctx.font = '600 13px "DM Sans", Arial, sans-serif';
             ctx.textAlign = "right";
             ctx.textBaseline = "top";
@@ -495,7 +496,7 @@ function initializeChart() {
                 { label: "", data: [], borderColor: candles.a.color, backgroundColor: candles.a.color, pointRadius: 6, pointHoverRadius: 8, showLine: false },
                 { label: "", data: [], borderColor: candles.b.color, backgroundColor: candles.b.color, pointRadius: 0, borderWidth: 3, showLine: true, tension: 0 },
                 { label: "", data: [], borderColor: candles.b.color, backgroundColor: candles.b.color, pointRadius: 6, pointHoverRadius: 8, showLine: false },
-                { label: "Snijpunt", data: [], borderColor: "#1d2b3a", backgroundColor: "#eaf2fc", pointRadius: 8, pointHoverRadius: 10, borderWidth: 2, showLine: false },
+                { label: "Snijpunt", data: [], borderColor: mathColor("--wiskunde-tekst"), backgroundColor: mathColor("--wiskunde-opdracht"), pointRadius: 8, pointHoverRadius: 10, borderWidth: 2, showLine: false },
             ],
         },
         options: {
@@ -519,15 +520,15 @@ function initializeChart() {
                     min: config.bounds.xMin,
                     max: config.bounds.xMax,
                     title: { display: false },
-                    ticks: { stepSize: config.bounds.xStep, color: "#647487", callback(value) { return value === 0 ? "" : formatNumber(value); } },
-                    grid: { color: "#e1e7ee" },
+                    ticks: { stepSize: config.bounds.xStep, color: mathColor("--wiskunde-tekst-gedempt"), callback(value) { return value === 0 ? "" : formatNumber(value); } },
+                    grid: { color: mathColor("--wiskunde-rand") },
                 },
                 y: {
                     min: config.bounds.yMin,
                     max: config.bounds.yMax,
                     title: { display: false },
-                    ticks: { stepSize: config.bounds.yStep, color: "#647487", callback(value) { return value === 0 ? "" : formatNumber(value); } },
-                    grid: { color: "#e1e7ee" },
+                    ticks: { stepSize: config.bounds.yStep, color: mathColor("--wiskunde-tekst-gedempt"), callback(value) { return value === 0 ? "" : formatNumber(value); } },
+                    grid: { color: mathColor("--wiskunde-rand") },
                 },
             },
             onClick(event, _elements, chart) {

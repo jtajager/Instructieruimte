@@ -123,7 +123,7 @@ function renderStep() {
 
     previousButton.disabled = currentStep === 0 && !transitionTask;
     nextButton.disabled = currentStep === steps.length && !transitionTask;
-    nextButton.innerHTML = `${nextLabel} <span aria-hidden="true">→</span>`;
+    nextButton.textContent = `${nextLabel} (→)`;
 
     if (transitionTask) {
         if (transitionTask === "a") {

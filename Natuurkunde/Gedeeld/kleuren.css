@@ -1,0 +1,39 @@
+:root {
+    --natuurkunde-pagina: #fbfaf6;
+    --natuurkunde-achtergrond-gloed: rgb(234 245 238 / 70%);
+    --natuurkunde-wit: #ffffff;
+    --natuurkunde-header: rgb(255 255 255 / 82%);
+    --natuurkunde-opdracht: #f0f5e9;
+    --natuurkunde-opdrachtvak: rgb(255 255 255 / 78%);
+    --natuurkunde-tekening-gloed: #f6f7ed;
+    --natuurkunde-uitleg: #e2edd9;
+    --natuurkunde-accent: #d5ef6b;
+    --natuurkunde-groen: #176b57;
+    --natuurkunde-tekst: #105744;
+    --natuurkunde-tekst-opdracht: #344a3c;
+    --natuurkunde-tekst-lopend: #435b5b;
+    --natuurkunde-tekst-gedempt: #5c7062;
+    --natuurkunde-knop-licht-tekst: #294d25;
+    --natuurkunde-knop-donker: #3e6954;
+    --natuurkunde-rand: #e6e9e3;
+    --natuurkunde-rand-opdrachtvak: #dfe7d9;
+    --natuurkunde-rand-uitleg: #cbdcc2;
+    --natuurkunde-rand-knop-licht: #b8cfad;
+    --natuurkunde-rand-home-hover: rgb(23 107 87 / 34%);
+    --natuurkunde-focus: #91ba76;
+    --natuurkunde-voortgang-achtergrond: #e8eee8;
+    --natuurkunde-schaduw-tekening: rgb(23 43 58 / 6%);
+    --natuurkunde-schaduw-knoppenbalk: rgb(23 43 58 / 8%);
+    --natuurkunde-schaduw-home-kaart: rgb(23 43 58 / 4%);
+    --natuurkunde-schaduw-home-hover: rgb(23 43 58 / 9%);
+    --natuurkunde-knop-uitgeschakeld-dekking: 0.55;
+}
+
+.header-label {
+    margin: 0;
+    color: var(--natuurkunde-tekst);
+    font-family: "Manrope", Arial, sans-serif;
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    font-weight: 700;
+    text-align: center;
+}

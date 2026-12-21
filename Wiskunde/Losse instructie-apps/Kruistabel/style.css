@@ -1,13 +1,13 @@
 :root {
     color-scheme: light;
-    --page: #f6f8fb;
-    --surface: #ffffff;
-    --blue: #2764a5;
-    --blue-deep: #1d2b3a;
-    --light-blue: #eaf2fc;
-    --ink: #1d2b3a;
-    --muted: #647487;
-    --border: #e1e7ee;
+    --page: var(--wiskunde-pagina);
+    --surface: var(--wiskunde-wit);
+    --blue: var(--wiskunde-blauw);
+    --blue-deep: var(--wiskunde-blauw-donker);
+    --light-blue: var(--wiskunde-opdracht);
+    --ink: var(--wiskunde-tekst);
+    --muted: var(--wiskunde-tekst-gedempt);
+    --border: var(--wiskunde-rand);
     --font-body: "DM Sans", Arial, sans-serif;
     --font-heading: "Manrope", Arial, sans-serif;
     --cell-number-size: 1rem;
@@ -37,7 +37,7 @@ a {
 
 .site-header {
     border-bottom: 1px solid var(--border);
-    background: rgb(255 255 255 / 82%);
+    background: var(--wiskunde-header);
 }
 
 .header-inner,
@@ -104,7 +104,7 @@ a {
     border: 1px solid var(--border);
     border-radius: 20px;
     background: var(--surface);
-    box-shadow: 0 12px 36px rgb(29 43 58 / 5%);
+    box-shadow: 0 12px 36px var(--wiskunde-schaduw-paneel);
 }
 
 .assignment-field select {
@@ -159,7 +159,7 @@ a {
 
 .assignment-field select:focus-visible {
     border-color: var(--blue);
-    outline: 3px solid rgb(39 100 165 / 22%);
+    outline: 3px solid var(--wiskunde-focus-standaard);
     outline-offset: 2px;
 }
 
@@ -185,9 +185,9 @@ a {
     height: 26px;
     align-items: center;
     padding: 3px;
-    border: 1px solid #aebaca;
+    border: 1px solid var(--wiskunde-rand-tabel);
     border-radius: 999px;
-    background: #dce3eb;
+    background: var(--wiskunde-tabelkop);
     transition: background-color 150ms ease, border-color 150ms ease;
 }
 
@@ -196,7 +196,7 @@ a {
     height: 18px;
     border-radius: 50%;
     background: var(--surface);
-    box-shadow: 0 1px 3px rgb(29 43 58 / 25%);
+    box-shadow: 0 1px 3px var(--wiskunde-schaduw-diep);
     transition: transform 150ms ease;
 }
 
@@ -210,7 +210,7 @@ a {
 }
 
 .switch-option input:focus-visible + .switch-track {
-    outline: 3px solid rgb(39 100 165 / 28%);
+    outline: 3px solid var(--wiskunde-focus-sterk);
     outline-offset: 3px;
 }
 
@@ -235,7 +235,7 @@ a {
 }
 
 .info-button:focus-visible {
-    outline: 3px solid rgb(39 100 165 / 28%);
+    outline: 3px solid var(--wiskunde-focus-sterk);
     outline-offset: 2px;
 }
 
@@ -249,7 +249,7 @@ a {
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--surface);
-    box-shadow: 0 8px 24px rgb(29 43 58 / 14%);
+    box-shadow: 0 8px 24px var(--wiskunde-schaduw-sterk);
     color: var(--ink);
     font-size: 0.88rem;
     font-weight: 400;
@@ -665,8 +665,8 @@ a {
     padding: 8px;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background: rgb(255 255 255 / 94%);
-    box-shadow: 0 8px 26px rgb(29 43 58 / 14%);
+    background: var(--wiskunde-wit-94);
+    box-shadow: 0 8px 26px var(--wiskunde-schaduw-sterk);
     backdrop-filter: blur(8px);
 }
 
@@ -729,7 +729,7 @@ a {
 }
 
 .button:focus-visible {
-    outline: 3px solid rgb(39 100 165 / 30%);
+    outline: 3px solid var(--wiskunde-focus-maximaal);
     outline-offset: 2px;
 }
 
@@ -740,7 +740,7 @@ a {
 
 .button-primary {
     background: var(--blue);
-    color: #fff;
+    color: var(--wiskunde-wit);
 }
 
 .button-secondary {
@@ -798,7 +798,7 @@ a {
     border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--surface);
-    box-shadow: 0 8px 24px rgb(29 43 58 / 14%);
+    box-shadow: 0 8px 24px var(--wiskunde-schaduw-sterk);
 }
 
 .settings-option-row {

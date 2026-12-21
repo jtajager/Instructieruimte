@@ -9,13 +9,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Gedeeld/kleuren.css">
+    <link rel="stylesheet" href="../Gedeeld/indeling.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../Gedeeld/navigation.css">
+    <link rel="stylesheet" href="../../Gedeeld/toetsenbord.css">
+    <script src="../Gedeeld/knoppenbalk.js" defer></script>
+    <script src="../../Gedeeld/js/toetsenbord.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
     <header class="site-header">
-        <div class="header-inner">
+        <div class="header-inner natuurkunde-schermbreedte">
             <nav class="header-navigation" aria-label="Paginanavigatie">
                 <a class="brand" href="../index.html" aria-label="Terug naar de natuurkundepagina">
                     <span class="brand-mark" aria-hidden="true">⚛</span>
@@ -27,10 +32,9 @@
         </div>
     </header>
 
-    <main class="lesson" aria-labelledby="page-title">
+    <main class="lesson natuurkunde-schermbreedte natuurkunde-indeling natuurkunde-indeling--uitleg-onder" aria-labelledby="page-title">
         <h1 id="page-title" class="visually-hidden">De spiegelwet stap voor stap</h1>
-        <div class="work-area">
-            <aside class="task-panel" aria-labelledby="assignment-title">
+            <aside class="task-panel natuurkunde-opdracht" aria-labelledby="assignment-title">
                 <h2 id="assignment-title">Opdracht</h2>
                 <p class="assignment-intro">Pope kijkt via de spiegel naar de kaars.</p>
                 <ol class="task-list" aria-label="Deelopdrachten">
@@ -53,7 +57,7 @@
                 </section>
             </aside>
 
-        <section class="drawing-panel" aria-label="Tekening van de spiegelconstructie">
+        <section class="drawing-panel natuurkunde-tekening" aria-label="Tekening van de spiegelconstructie">
             <svg class="diagram" viewBox="0 0 1000 500" role="img" aria-labelledby="diagram-title diagram-description">
                 <title id="diagram-title">Lichtstralen van een kaars via een vlakke spiegel naar een oog</title>
                 <desc id="diagram-description">Een persoon kijkt naar een kaars via een verticale spiegel. Gebruik de stapknoppen om de spiegelconstructie te tekenen.</desc>
@@ -225,25 +229,25 @@
                 </g>
             </svg>
         </section>
-        </div>
-
-        <section class="explanation" aria-labelledby="step-title" aria-live="polite" aria-atomic="true">
+        <section class="explanation natuurkunde-uitleg" aria-labelledby="step-title" aria-live="polite" aria-atomic="true">
             <h2 id="step-title">Hoe teken je een lichtstraal via de spiegel?</h2>
             <p id="step-explanation">Volg de deelopdrachten links en bouw de tekening stap voor stap op.</p>
         </section>
 
-        <nav class="step-controls" aria-label="Bediening van de stappen">
-            <button class="control-button control-secondary" id="previous-button" type="button" disabled>
-                <span aria-hidden="true">←</span> Vorige
-            </button>
+        <nav class="step-controls natuurkunde-knoppenbalk" aria-label="Bediening van de stappen">
+            <div class="shortcut-help">
+                <button class="shortcut-help-button" type="button" data-shortcut="t" aria-label="Toetsenborduitleg openen of sluiten (T)" aria-describedby="shortcut-hint" aria-expanded="false">
+                    <span aria-hidden="true">⌨</span><span class="shortcut-label">Toetsenbord</span><span>(T)</span>
+                </button>
+                <div id="shortcut-hint" class="shortcut-hint" role="tooltip">← voor vorige stap<br>→ voor volgende stap<br>R voor opnieuw<br>T voor toetsenborduitleg</div>
+            </div>
+            <button class="control-button control-secondary" id="previous-button" type="button" data-shortcut="arrowleft" disabled>Vorige (←)</button>
             <div class="progress" aria-label="Voortgang">
                 <span class="progress-text" id="progress-text">Klaar om te beginnen</span>
                 <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
             </div>
-            <button class="control-button control-primary" id="next-button" type="button">
-                Naar a <span aria-hidden="true">→</span>
-            </button>
-            <button class="control-button control-reset" id="reset-button" type="button">Opnieuw</button>
+            <button class="control-button control-primary" id="next-button" type="button" data-shortcut="arrowright">Naar a (→)</button>
+            <button class="control-button control-reset" id="reset-button" type="button" data-shortcut="r">Opnieuw (R)</button>
         </nav>
     </main>
 </body>

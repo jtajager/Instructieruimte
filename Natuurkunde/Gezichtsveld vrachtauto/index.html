@@ -10,14 +10,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.11.1/distrib/jsxgraph.css">
+    <link rel="stylesheet" href="../Gedeeld/kleuren.css">
+    <link rel="stylesheet" href="../Gedeeld/indeling.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../Gedeeld/navigation.css">
+    <script defer src="../Gedeeld/knoppenbalk.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.11.1/distrib/jsxgraphcore.js"></script>
     <script defer src="script.js"></script>
 </head>
 <body>
     <header class="site-header">
-        <div class="header-inner">
+        <div class="header-inner natuurkunde-schermbreedte">
             <nav class="header-navigation" aria-label="Paginanavigatie">
                 <a class="brand" href="../index.html" aria-label="Terug naar de natuurkundepagina">
                     <span class="brand-mark" aria-hidden="true">⚛</span>
@@ -29,9 +32,12 @@
         </div>
     </header>
 
-    <main id="start" class="page-shell">
-        <div class="work-area">
-            <div class="explanation-column">
+    <main id="start" class="page-shell natuurkunde-schermbreedte natuurkunde-indeling natuurkunde-indeling--opdracht-boven">
+        <section class="task-panel natuurkunde-opdracht" aria-labelledby="task-title">
+            <h2 id="task-title">Opdracht</h2>
+            <p>Construeer het gezichtsveld van de chauffeur via de rechterbuitenspiegel. Onderzoek of de fietser binnen dit gezichtsveld valt.</p>
+        </section>
+        <div class="explanation-column natuurkunde-uitleg">
             <section class="explanation" aria-label="Uitleg">
                 <h2>Het blikveld construeren</h2>
                 <ol class="instruction-list">
@@ -48,9 +54,9 @@
             <section id="final-step-note" class="final-step-note" aria-label="Afronding bij stap 11" hidden>
                 <p>Je hebt het blikveld van de chauffeur via de rechterspiegel geconstrueerd.</p>
             </section>
-            </div>
+        </div>
 
-            <section class="drawing" aria-label="Vrachtauto en fietser">
+        <section class="drawing natuurkunde-tekening" aria-label="Vrachtauto en fietser">
                 <div class="diagram-container">
                 <svg class="diagram" viewBox="0 0 550 380" role="img" aria-labelledby="diagram-title diagram-description">
                     <title id="diagram-title">Vrachtauto en fietser van boven</title>
@@ -86,22 +92,20 @@
                     <svg id="measurement-diagram" viewBox="-90 -90 180 180" role="img" aria-label="Uitvergrote geodriehoek met de hoeklijnen"></svg>
                 </aside>
                 </div>
-            </section>
-        </div>
+        </section>
+        <nav class="step-controls natuurkunde-knoppenbalk" aria-label="Bediening van de constructiestappen">
+            <div class="keyboard-help">
+                <button id="keyboard-help-button" class="keyboard-help-button" type="button" aria-label="Toetsenbord openen (T)" aria-describedby="keyboard-hint" aria-expanded="false">
+                    <span aria-hidden="true">⌨</span><span class="keyboard-help-label">Toetsenbord</span><span>(T)</span>
+                </button>
+                <div id="keyboard-hint" class="keyboard-hint" role="tooltip">→ voor volgende stap<br>← voor vorige stap<br>R voor opnieuw<br>T voor toetsenborduitleg</div>
+            </div>
+            <div class="step-actions">
+                <button id="previous-step" class="step-button secondary" type="button" disabled>Vorige stap (←)</button>
+                <button id="next-step" class="step-button primary" type="button" disabled>Volgende stap (→)</button>
+                <button id="reset-step" class="step-button secondary" type="button" disabled>Opnieuw (R)</button>
+            </div>
+        </nav>
     </main>
-
-    <nav class="step-controls" aria-label="Bediening van de constructiestappen">
-        <div class="keyboard-help">
-            <button id="keyboard-help-button" class="keyboard-help-button" type="button" aria-label="Toetsenbord openen (T)" aria-describedby="keyboard-hint" aria-expanded="false">
-                <span aria-hidden="true">⌨</span><span class="keyboard-help-label">Toetsenbord</span><span>(T)</span>
-            </button>
-            <div id="keyboard-hint" class="keyboard-hint" role="tooltip">→ voor volgende stap<br>← voor vorige stap<br>R voor opnieuw<br>T voor toetsenborduitleg</div>
-        </div>
-        <div class="step-actions">
-            <button id="previous-step" class="step-button secondary" type="button" disabled>Vorige stap (←)</button>
-            <button id="next-step" class="step-button primary" type="button" disabled>Volgende stap (→)</button>
-            <button id="reset-step" class="step-button secondary" type="button" disabled>Opnieuw (R)</button>
-        </div>
-    </nav>
 </body>
 </html>

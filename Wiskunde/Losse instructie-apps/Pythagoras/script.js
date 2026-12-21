@@ -1,5 +1,6 @@
 "use strict";
 
+const mathColor = (tokenName) => getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
 const elements = {
     setupMode: document.querySelectorAll('input[name="setup-mode"]'),
     workMethod: document.querySelectorAll('input[name="work-method"]'),
@@ -923,24 +924,24 @@ function drawTriangle(task) {
         size: 0,
         fixed: true,
         withLabel: true,
-        strokeColor: "#2764a5",
-        fillColor: "#2764a5",
-        label: { offset: [-10, -12], fontSize: 16, color: "#1d2b3a" }
+        strokeColor: mathColor("--wiskunde-blauw"),
+        fillColor: mathColor("--wiskunde-blauw"),
+        label: { offset: [-10, -12], fontSize: 16, color: mathColor("--wiskunde-tekst") }
     };
-    const a = triangleBoard.create("point", [0, 0], { ...pointOptions, name: "A", label: { offset: [-13, -12], fontSize: 16, color: "#1d2b3a" } });
-    const b = triangleBoard.create("point", [width, 0], { ...pointOptions, name: "B", label: { offset: [0, -13], fontSize: 16, color: "#1d2b3a" } });
-    const c = triangleBoard.create("point", [width, height], { ...pointOptions, name: "C", label: { offset: [8, 0], fontSize: 16, color: "#1d2b3a" } });
-    const lineOptions = { strokeColor: "#2764a5", strokeWidth: 3, fixed: true, highlight: false };
+    const a = triangleBoard.create("point", [0, 0], { ...pointOptions, name: "A", label: { offset: [-13, -12], fontSize: 16, color: mathColor("--wiskunde-tekst") } });
+    const b = triangleBoard.create("point", [width, 0], { ...pointOptions, name: "B", label: { offset: [0, -13], fontSize: 16, color: mathColor("--wiskunde-tekst") } });
+    const c = triangleBoard.create("point", [width, height], { ...pointOptions, name: "C", label: { offset: [8, 0], fontSize: 16, color: mathColor("--wiskunde-tekst") } });
+    const lineOptions = { strokeColor: mathColor("--wiskunde-blauw"), strokeWidth: 3, fixed: true, highlight: false };
     triangleBoard.create("segment", [a, b], lineOptions);
     triangleBoard.create("segment", [b, c], lineOptions);
     triangleBoard.create("segment", [c, a], lineOptions);
 
     const cornerSize = Math.min(width, height, 0.26);
     triangleBoard.create("segment", [[width - cornerSize, 0], [width - cornerSize, cornerSize]], {
-        strokeColor: "#647487", strokeWidth: 1.5, fixed: true, highlight: false
+        strokeColor: mathColor("--wiskunde-tekst-gedempt"), strokeWidth: 1.5, fixed: true, highlight: false
     });
     triangleBoard.create("segment", [[width - cornerSize, cornerSize], [width, cornerSize]], {
-        strokeColor: "#647487", strokeWidth: 1.5, fixed: true, highlight: false
+        strokeColor: mathColor("--wiskunde-tekst-gedempt"), strokeWidth: 1.5, fixed: true, highlight: false
     });
 
     const unknownText = "?";
@@ -950,7 +951,7 @@ function drawTriangle(task) {
     const leg1Label = task.unknownSide === "leg" ? unknownText : formatSide(task.leg1);
     const leg2Label = formatSide(task.leg2);
     const hypotenuseLabel = task.unknownSide === "hypotenuse" ? unknownText : formatSide(task.hypotenuse);
-    const textOptions = { fixed: true, highlight: false, fontSize: 15, color: "#1d2b3a", anchorX: "middle" };
+    const textOptions = { fixed: true, highlight: false, fontSize: 15, color: mathColor("--wiskunde-tekst"), anchorX: "middle" };
     triangleBoard.create("text", [width / 2, -0.3, leg2Label], textOptions);
     triangleBoard.create("text", [width + 0.14, height / 2, leg1Label], {
         ...textOptions, anchorX: "left"

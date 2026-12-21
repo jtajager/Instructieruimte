@@ -1,17 +1,17 @@
 :root {
     color-scheme: light;
-    --page: #f6f8fb;
-    --surface: #ffffff;
-    --green: #2764a5;
-    --green-deep: #1d2b3a;
-    --mint: #eaf2fc;
-    --sage: #eaf2fc;
-    --lime: #eaf2fc;
-    --ink: #1d2b3a;
-    --muted: #647487;
-    --border: #e1e7ee;
-    --red: #bd6548;
-    --blue: #2764a5;
+    --page: var(--wiskunde-pagina);
+    --surface: var(--wiskunde-wit);
+    --green: var(--wiskunde-blauw);
+    --green-deep: var(--wiskunde-blauw-donker);
+    --mint: var(--wiskunde-opdracht);
+    --sage: var(--wiskunde-opdracht);
+    --lime: var(--wiskunde-opdracht);
+    --ink: var(--wiskunde-tekst);
+    --muted: var(--wiskunde-tekst-gedempt);
+    --border: var(--wiskunde-rand);
+    --red: var(--wiskunde-grafiek-contrast);
+    --blue: var(--wiskunde-blauw);
     --font-body: "DM Sans", Arial, sans-serif;
     --font-heading: "Manrope", Arial, sans-serif;
 }
@@ -40,7 +40,7 @@ a {
 
 .site-header {
     border-bottom: 1px solid var(--border);
-    background: rgb(255 255 255 / 90%);
+    background: var(--wiskunde-wit-90);
 }
 
 .header-inner,
@@ -160,7 +160,7 @@ a {
     min-width: 0;
     min-height: 39px;
     padding: 7px 10px;
-    border: 1px solid #c8d8eb;
+    border: 1px solid var(--wiskunde-rand-controle);
     border-radius: 8px;
     background: var(--surface);
     color: var(--ink);
@@ -176,7 +176,7 @@ a {
 .teacher-field input:focus,
 .teacher-field textarea:focus {
     border-color: var(--green);
-    outline: 3px solid rgb(39 100 165 / 16%);
+    outline: 3px solid var(--wiskunde-focus-middel);
 }
 
 .teacher-actions {
@@ -192,7 +192,7 @@ a {
 
 .assignment-panel {
     margin-bottom: 20px;
-    background: linear-gradient(135deg, var(--surface), #f6f8fb);
+    background: linear-gradient(135deg, var(--surface), var(--wiskunde-pagina));
 }
 
 .assignment-panel h2 {
@@ -223,7 +223,7 @@ a {
     border: 1px solid var(--border);
     border-radius: 18px;
     background: var(--surface);
-    box-shadow: 0 7px 22px rgb(23 43 58 / 4%);
+    box-shadow: 0 7px 22px var(--wiskunde-schaduw-kaart-subtiel);
 }
 
 .eyebrow {
@@ -334,7 +334,7 @@ h3 {
     padding: 14px;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background: #f6f8fb;
+    background: var(--wiskunde-pagina);
 }
 
 .table-card h3 {
@@ -376,7 +376,7 @@ td {
     width: 82%;
     min-width: 0;
     margin-inline: auto;
-    border: 1px solid #c8d8eb;
+    border: 1px solid var(--wiskunde-rand-controle);
     border-radius: 8px;
     background: var(--surface);
     color: var(--ink);
@@ -391,7 +391,7 @@ td {
 
 .table-input:focus {
     border-color: var(--green);
-    outline: 3px solid rgb(39 100 165 / 16%);
+    outline: 3px solid var(--wiskunde-focus-middel);
 }
 
 .button {
@@ -464,7 +464,7 @@ td {
 }
 
 .series-select:hover {
-    background: #c8d8eb;
+    background: var(--wiskunde-rand-controle);
 }
 
 .series-select.active {
@@ -501,7 +501,7 @@ td {
 }
 
 .status-message.error {
-    color: #9a422d;
+    color: var(--wiskunde-waarschuwing-tekst-grafiek);
     font-weight: 600;
 }
 
@@ -534,7 +534,7 @@ td {
     width: 110px;
     min-height: 40px;
     padding: 6px 9px;
-    border: 1px solid #c8d8eb;
+    border: 1px solid var(--wiskunde-rand-controle);
     border-radius: 8px;
     background: var(--surface);
     color: var(--ink);
@@ -544,7 +544,7 @@ td {
 
 .answer-input:focus {
     border-color: var(--green);
-    outline: 3px solid rgb(39 100 165 / 16%);
+    outline: 3px solid var(--wiskunde-focus-middel);
 }
 
 .answer-unit {
@@ -565,7 +565,7 @@ td {
 }
 
 .answer-feedback.incorrect {
-    color: #bd3030;
+    color: var(--wiskunde-grafiek-fout);
 }
 
 .check-work {
@@ -600,14 +600,14 @@ td {
     align-items: center;
     gap: 8px;
     padding: 0 9px;
-    border: 1px solid #c8d8eb;
+    border: 1px solid var(--wiskunde-rand-controle);
     border-radius: 8px;
     background: var(--surface);
 }
 
 .calculation-box:focus-within {
     border-color: var(--green);
-    outline: 3px solid rgb(39 100 165 / 16%);
+    outline: 3px solid var(--wiskunde-focus-middel);
 }
 
 .calculation-input {
@@ -625,7 +625,7 @@ td {
 
 #answer-text:focus {
     border-color: var(--green);
-    outline: 3px solid rgb(39 100 165 / 16%);
+    outline: 3px solid var(--wiskunde-focus-middel);
 }
 
 .calculation-result {
@@ -637,7 +637,7 @@ td {
 }
 
 .calculation-result.error {
-    color: #9a422d;
+    color: var(--wiskunde-waarschuwing-tekst-grafiek);
 }
 
 #answer-text {
@@ -645,7 +645,7 @@ td {
     min-height: 86px;
     margin-top: 14px;
     padding: 10px 12px;
-    border: 1px solid #c8d8eb;
+    border: 1px solid var(--wiskunde-rand-controle);
     border-radius: 8px;
     background: var(--surface);
     color: var(--ink);

@@ -1,15 +1,15 @@
 :root {
     color-scheme: light;
-    --page: #f6f8fb;
-    --surface: #ffffff;
-    --green: #2764a5;
-    --green-deep: #1d2b3a;
-    --lime: #eaf2fc;
-    --ink: #1d2b3a;
-    --muted: #647487;
-    --border: #e1e7ee;
-    --mint: #eaf2fc;
-    --sage: #eaf2fc;
+    --page: var(--wiskunde-pagina);
+    --surface: var(--wiskunde-wit);
+    --green: var(--wiskunde-blauw);
+    --green-deep: var(--wiskunde-blauw-donker);
+    --lime: var(--wiskunde-opdracht);
+    --ink: var(--wiskunde-tekst);
+    --muted: var(--wiskunde-tekst-gedempt);
+    --border: var(--wiskunde-rand);
+    --mint: var(--wiskunde-opdracht);
+    --sage: var(--wiskunde-opdracht);
     --font-body: "DM Sans", Arial, sans-serif;
     --font-heading: "Manrope", Arial, sans-serif;
 }
@@ -45,13 +45,13 @@ button:focus-visible,
 input:focus-visible,
 math-field:focus-visible,
 a:focus-visible {
-    outline: 3px solid #2764a5;
+    outline: 3px solid var(--wiskunde-blauw);
     outline-offset: 3px;
 }
 
 .site-header {
     border-bottom: 1px solid var(--border);
-    background: rgb(255 255 255 / 88%);
+    background: var(--wiskunde-wit-88);
 }
 
 .header-inner,
@@ -161,7 +161,7 @@ h1 {
     border: 1px solid var(--border);
     border-radius: 20px;
     background: var(--surface);
-    box-shadow: 0 10px 30px rgb(23 43 58 / 4%);
+    box-shadow: 0 10px 30px var(--wiskunde-schaduw-kaart-subtiel);
 }
 
 .lesson-card {
@@ -213,7 +213,7 @@ h1 {
     padding: 16px;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background: #f6f8fb;
+    background: var(--wiskunde-pagina);
 }
 
 .formula-card h3 {
@@ -322,7 +322,7 @@ h1 {
     padding: 5px;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background: #eaf2fc;
+    background: var(--wiskunde-opdracht);
 }
 
 .mode-button {
@@ -337,8 +337,8 @@ h1 {
 
 .mode-button[aria-selected="true"] {
     background: var(--green);
-    color: #ffffff;
-    box-shadow: 0 2px 6px rgb(23 43 58 / 12%);
+    color: var(--wiskunde-wit);
+    box-shadow: 0 2px 6px var(--wiskunde-schaduw-knop);
 }
 
 .primary-button,
@@ -358,7 +358,7 @@ h1 {
 
 .primary-button {
     background: var(--green);
-    color: #ffffff;
+    color: var(--wiskunde-wit);
 }
 
 .primary-button:hover {
@@ -372,13 +372,13 @@ h1 {
 }
 
 .secondary-button {
-    border-color: #c8d8eb;
+    border-color: var(--wiskunde-rand-controle);
     background: var(--mint);
     color: var(--green-deep);
 }
 
 .secondary-button:hover:not(:disabled) {
-    background: #c8d8eb;
+    background: var(--wiskunde-rand-controle);
 }
 
 .secondary-button:disabled {
@@ -389,7 +389,7 @@ h1 {
 .status-message {
     min-height: 1.5em;
     margin: 0;
-    color: #a85738;
+    color: var(--wiskunde-waarschuwing);
     font-size: 0.86rem;
 }
 
@@ -413,7 +413,7 @@ h1 {
 
 .guided-solution {
     padding: 18px;
-    border: 1px solid #c8d8eb;
+    border: 1px solid var(--wiskunde-rand-controle);
     border-radius: 13px;
     background: var(--mint);
 }
@@ -456,8 +456,8 @@ h1 {
 }
 
 .guided-step.is-active {
-    border-color: #c8d8eb;
-    background: #f6f8fb;
+    border-color: var(--wiskunde-rand-controle);
+    background: var(--wiskunde-pagina);
 }
 
 .step-calculation {
@@ -568,9 +568,9 @@ h1 {
     width: 100%;
     min-height: 180px;
     padding: 13px 15px;
-    border: 1px solid #c8d8eb;
+    border: 1px solid var(--wiskunde-rand-controle);
     border-radius: 12px;
-    background: #f6f8fb;
+    background: var(--wiskunde-pagina);
     color: var(--ink);
     font-family: var(--font-body);
     font-size: 1rem;
@@ -581,7 +581,7 @@ h1 {
 
 .work-text:focus {
     border-color: var(--green);
-    outline: 3px solid rgb(39 100 165 / 12%);
+    outline: 3px solid var(--wiskunde-focus-zacht);
 }
 
 .work-text:empty::before {
@@ -604,15 +604,15 @@ math-field {
     width: 100%;
     min-height: 190px;
     padding: 13px 15px;
-    border: 1px solid #c8d8eb;
+    border: 1px solid var(--wiskunde-rand-controle);
     border-radius: 12px;
-    background: #f6f8fb;
+    background: var(--wiskunde-pagina);
     color: var(--ink);
     font-family: var(--font-heading);
     font-size: 1.1rem;
     --hue: 155;
-    --primary: #2764a5;
-    --selection-background-color: #eaf2fc;
+    --primary: var(--wiskunde-blauw);
+    --selection-background-color: var(--wiskunde-opdracht);
 }
 
 math-field:focus-within {
@@ -662,7 +662,7 @@ math-field:focus-within {
     overflow: hidden;
     border: 0;
     border-radius: 12px;
-    background: #f6f8fb;
+    background: var(--wiskunde-pagina);
     touch-action: none;
 }
 

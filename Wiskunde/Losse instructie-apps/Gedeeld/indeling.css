@@ -1,0 +1,80 @@
+.wiskunde-schermbreedte {
+    width: min(100% - 40px, 1360px);
+    margin-inline: auto;
+}
+
+.wiskunde-indeling {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.6fr) minmax(0, 1fr);
+    gap: 12px 14px;
+}
+
+.wiskunde-indeling--opdracht-boven {
+    grid-template-areas:
+        "opdracht opdracht"
+        "uitleg tekening";
+    grid-template-rows: auto minmax(300px, 1fr);
+}
+
+.wiskunde-indeling > .wiskunde-opdracht {
+    grid-area: opdracht;
+    min-width: 0;
+}
+
+.wiskunde-indeling > .wiskunde-tekening {
+    grid-area: tekening;
+    min-width: 0;
+}
+
+.wiskunde-indeling > .wiskunde-uitleg {
+    grid-area: uitleg;
+    min-width: 0;
+}
+
+body:has(.wiskunde-knoppenbalk) {
+    padding-bottom: var(--wiskunde-knoppenbalk-ruimte, 110px);
+}
+
+.wiskunde-knoppenbalk {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    min-width: 0;
+    padding: 12px max(16px, calc((100% - 1360px) / 2)) calc(12px + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid var(--wiskunde-rand);
+    border-radius: 0;
+    background: var(--wiskunde-knoppenbalk-achtergrond);
+    box-shadow: 0 -8px 24px var(--wiskunde-schaduw-knoppenbalk);
+}
+
+@media (max-width: 900px) {
+    .wiskunde-indeling {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .wiskunde-indeling--opdracht-boven {
+        grid-template-areas:
+            "opdracht"
+            "uitleg"
+            "tekening";
+        grid-template-rows: auto auto minmax(240px, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .wiskunde-schermbreedte {
+        width: min(100% - 24px, 1360px);
+    }
+
+    body:has(.wiskunde-knoppenbalk) {
+        --wiskunde-knoppenbalk-ruimte: calc(160px + env(safe-area-inset-bottom));
+    }
+
+    .wiskunde-knoppenbalk {
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+}

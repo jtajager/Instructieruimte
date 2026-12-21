@@ -9,16 +9,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Gedeeld/kleuren.css">
+    <link rel="stylesheet" href="../Gedeeld/indeling.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../Gedeeld/navigation.css">
     <link rel="stylesheet" href="../../Gedeeld/toetsenbord.css">
+    <script defer src="../Gedeeld/knoppenbalk.js"></script>
     <script defer src="../../Gedeeld/js/toetsenbord.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
     <header class="site-header">
-        <div class="header-inner">
+        <div class="header-inner natuurkunde-schermbreedte">
             <nav class="header-navigation" aria-label="Paginanavigatie">
                 <a class="brand" href="../index.html" aria-label="Terug naar de natuurkundepagina">
                     <span class="brand-mark" aria-hidden="true">↗</span>
@@ -30,7 +33,7 @@
         </div>
     </header>
 
-    <main class="lesson" aria-label="Interactief v,t-diagram">
+    <main class="lesson natuurkunde-schermbreedte" aria-label="Interactief v,t-diagram">
         <h1 id="page-title" class="visually-hidden">Het v,t-diagram stap voor stap</h1>
         <div class="work-area">
             <aside class="task-panel" aria-labelledby="assignment-title">
@@ -113,7 +116,7 @@
             </div>
         </section>
 
-        <div class="control-bar" role="region" aria-label="Bediening van de animatie">
+        <div class="control-bar natuurkunde-knoppenbalk" role="region" aria-label="Bediening van de animatie">
             <div class="playback-controls">
                 <div class="shortcut-help">
                     <button class="shortcut-help-button" type="button" data-shortcut="t" aria-label="Toetsenbord openen (T)" aria-describedby="keyboard-hint" aria-expanded="false">

@@ -1,15 +1,15 @@
 :root {
     color-scheme: light;
-    --page: #f6f8fb;
-    --surface: #ffffff;
-    --green: #2764a5;
-    --green-deep: #1d2b3a;
-    --lime: #eaf2fc;
-    --ink: #1d2b3a;
-    --muted: #647487;
-    --border: #e1e7ee;
-    --mint: #eaf2fc;
-    --sage: #eaf2fc;
+    --page: var(--wiskunde-pagina);
+    --surface: var(--wiskunde-wit);
+    --green: var(--wiskunde-blauw);
+    --green-deep: var(--wiskunde-blauw-donker);
+    --lime: var(--wiskunde-opdracht);
+    --ink: var(--wiskunde-tekst);
+    --muted: var(--wiskunde-tekst-gedempt);
+    --border: var(--wiskunde-rand);
+    --mint: var(--wiskunde-opdracht);
+    --sage: var(--wiskunde-opdracht);
     --font-body: "DM Sans", Arial, sans-serif;
     --font-heading: "Manrope", Arial, sans-serif;
 }
@@ -53,13 +53,13 @@ input:focus-visible,
 select:focus-visible,
 math-field:focus-visible,
 a:focus-visible {
-    outline: 3px solid #2764a5;
+    outline: 3px solid var(--wiskunde-blauw);
     outline-offset: 3px;
 }
 
 .site-header {
     border-bottom: 1px solid var(--border);
-    background: rgb(255 255 255 / 88%);
+    background: var(--wiskunde-wit-88);
 }
 
 .header-inner,
@@ -172,7 +172,7 @@ h2 {
     border: 1px solid var(--border);
     border-radius: 20px;
     background: var(--surface);
-    box-shadow: 0 10px 30px rgb(23 43 58 / 4%);
+    box-shadow: 0 10px 30px var(--wiskunde-schaduw-kaart-subtiel);
 }
 
 .teacher-card {
@@ -266,9 +266,9 @@ select,
 .manual-fields input {
     min-height: 43px;
     padding: 8px 12px;
-    border: 1px solid #c8d8eb;
+    border: 1px solid var(--wiskunde-rand-controle);
     border-radius: 10px;
-    background: #ffffff;
+    background: var(--wiskunde-wit);
 }
 
 select {
@@ -342,7 +342,7 @@ select {
 
 .primary-button {
     background: var(--green);
-    color: #ffffff;
+    color: var(--wiskunde-wit);
 }
 
 .primary-button:hover:not(:disabled) {
@@ -356,13 +356,13 @@ select {
 }
 
 .secondary-button {
-    border-color: #c8d8eb;
+    border-color: var(--wiskunde-rand-controle);
     background: var(--mint);
     color: var(--green-deep);
 }
 
 .secondary-button:hover:not(:disabled) {
-    background: #c8d8eb;
+    background: var(--wiskunde-rand-controle);
 }
 
 .primary-button:disabled,
@@ -374,7 +374,7 @@ select {
 .status-message {
     min-height: 1.5em;
     margin: 7px 0 0;
-    color: #a85738;
+    color: var(--wiskunde-waarschuwing);
     font-size: 0.86rem;
 }
 
@@ -481,9 +481,9 @@ select {
     min-width: 0;
     min-height: 37px;
     padding: 6px 8px;
-    border: 1px solid #c8d8eb;
+    border: 1px solid var(--wiskunde-rand-controle);
     border-radius: 8px;
-    background: #f6f8fb;
+    background: var(--wiskunde-pagina);
     font-family: var(--font-heading);
     font-size: 0.95rem;
     vertical-align: middle;
@@ -542,7 +542,7 @@ select {
     padding: 12px;
     border: 1px solid var(--border);
     border-radius: 13px;
-    background: #f6f8fb;
+    background: var(--wiskunde-pagina);
 }
 
 .calculator-card h3 {
@@ -563,7 +563,7 @@ select {
 .calculator-field {
     width: 100%;
     min-height: 50px;
-    background: #ffffff;
+    background: var(--wiskunde-wit);
 }
 
 .calculator-actions {
@@ -583,7 +583,7 @@ select {
 .calculator-status {
     min-height: 1.4em;
     margin: 7px 0 0;
-    color: #a85738;
+    color: var(--wiskunde-waarschuwing);
 }
 
 .answer-line {
@@ -601,15 +601,15 @@ select {
 }
 
 .is-correct {
-    border-color: #2764a5 !important;
-    background: #eaf2fc !important;
+    border-color: var(--wiskunde-blauw) !important;
+    background: var(--wiskunde-opdracht) !important;
 }
 
 .answer-math-field {
     width: 180px;
     min-height: 42px;
-    border-color: #c8d8eb;
-    background: #ffffff;
+    border-color: var(--wiskunde-rand-controle);
+    background: var(--wiskunde-wit);
 }
 
 .answer-math-field:disabled {
@@ -638,8 +638,8 @@ select {
 }
 
 .is-incorrect {
-    border-color: #a85738 !important;
-    background: #fff3ef !important;
+    border-color: var(--wiskunde-waarschuwing) !important;
+    background: var(--wiskunde-waarschuwing-achtergrond) !important;
 }
 
 .work-actions {
@@ -662,7 +662,7 @@ select {
 }
 
 .work-feedback.is-error {
-    color: #a85738;
+    color: var(--wiskunde-waarschuwing);
     font-weight: 700;
 }
 
@@ -676,7 +676,7 @@ select {
     overflow: hidden;
     border: 0;
     border-radius: 14px;
-    background: #f6f8fb;
+    background: var(--wiskunde-pagina);
 }
 
 .visually-hidden {

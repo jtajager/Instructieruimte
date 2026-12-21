@@ -1,13 +1,13 @@
 :root {
     color-scheme: light;
-    --page: #fbfaf6;
-    --surface: #ffffff;
-    --green: #176b57;
-    --green-deep: #105744;
-    --lime: #d5ef6b;
-    --ink: #172b3a;
-    --muted: #687985;
-    --border: #e6e9e3;
+    --page: var(--natuurkunde-pagina);
+    --surface: var(--natuurkunde-wit);
+    --green: var(--natuurkunde-groen);
+    --green-deep: var(--natuurkunde-tekst);
+    --lime: var(--natuurkunde-accent);
+    --ink: var(--natuurkunde-tekst);
+    --muted: var(--natuurkunde-tekst-gedempt);
+    --border: var(--natuurkunde-rand);
     --font-body: "DM Sans", Arial, sans-serif;
     --font-heading: "Manrope", Arial, sans-serif;
 }
@@ -15,12 +15,12 @@
 * { box-sizing: border-box; }
 body { min-width: 280px; margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); line-height: 1.65; }
 a { color: var(--green); }
-.site-header { border-bottom: 1px solid var(--border); background: rgb(255 255 255 / 82%); }
-.header-inner, .page-shell { width: min(100% - 48px, 1240px); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--border); background: var(--natuurkunde-header); }
+.page-shell { width: min(100% - 48px, 1240px); margin-inline: auto; }
 .header-inner { position: relative; display: flex; min-height: 76px; align-items: center; justify-content: center; gap: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font: 800 1.05rem var(--font-heading); text-decoration: none; }
 .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 10px; background: var(--lime); color: var(--green-deep); font-size: 19px; line-height: 1; }
-.brand-dot { color: var(--green); }
+.brand-dot { color: var(--green-deep); }
 .header-label { margin: 0; font: 700 clamp(1.1rem, 2.5vw, 1.4rem) var(--font-heading); text-align: center; }
 .page-shell { min-height: calc(100vh - 145px); padding-block: 36px 56px; }
 .intro { max-width: 760px; margin: 0 auto 28px; text-align: center; }
@@ -28,32 +28,31 @@ a { color: var(--green); }
 h1, h2, h3 { font-family: var(--font-heading); line-height: 1.3; }
 .intro h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); }
 .intro-text { margin: 12px auto 0; color: var(--muted); font-size: 1.08rem; }
-.learning-goals { margin-bottom: 24px; padding: 20px 26px; border: 1px solid var(--border); border-radius: 16px; background: #eaf5ee; }
+.learning-goals { margin-bottom: 24px; padding: 20px 26px; border: 1px solid var(--border); border-radius: 16px; background: var(--natuurkunde-uitleg); }
 .learning-goals h2 { margin: 0 0 6px; font-size: 1.2rem; }
 .learning-goals p { margin: 0; }
 .lesson-card { padding: clamp(18px, 3vw, 34px); border: 1px solid var(--border); border-radius: 22px; background: var(--surface); box-shadow: 0 14px 40px rgb(23 43 58 / 7%); }
 .toolbar { display: flex; align-items: end; gap: 14px; }
 .scene-picker { display: grid; gap: 3px; }
 .scene-picker select, .speed-picker select { min-height: 44px; padding: 8px 12px; border: 1px solid #cbd6cc; border-radius: 9px; background: var(--surface); color: var(--ink); font: 600 1rem var(--font-body); }
-.control-bar { position: fixed; z-index: 10; right: 0; bottom: 0; left: 0; max-height: 50vh; overflow-y: auto; padding: 12px 24px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--surface); box-shadow: 0 -8px 24px rgb(23 43 58 / 10%); }
 .playback-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 9px; width: min(100%, 1240px); margin-inline: auto; }
 .control-bar .shortcut-help { align-self: end; margin-right: auto; }
-.control-bar .shortcut-help-button { color: var(--green); }
+.control-bar .shortcut-help-button { color: var(--green-deep); }
 .speed-picker { display: grid; gap: 3px; }
 .speed-picker label { color: var(--muted); font-size: 0.78rem; font-weight: 700; }
-.button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--green); border-radius: 9px; font: 700 0.9rem var(--font-body); cursor: pointer; }
-.button-primary { background: var(--green); color: white; }
+.button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--natuurkunde-rand-knop-licht); border-radius: 9px; font: 700 0.9rem var(--font-body); cursor: pointer; }
+.button-primary { border-color: var(--natuurkunde-knop-donker); background: var(--natuurkunde-knop-donker); color: var(--surface); }
 .button-primary:hover:not(:disabled) { background: var(--green-deep); }
-.button-secondary { background: white; color: var(--green-deep); }
-.button-secondary:hover:not(:disabled) { background: #eaf5ee; }
-.button:disabled { opacity: 0.5; cursor: not-allowed; }
+.button-secondary { background: var(--natuurkunde-uitleg); color: var(--natuurkunde-knop-licht-tekst); }
+.button-secondary:hover:not(:disabled) { filter: brightness(0.94); }
+.button:disabled { opacity: var(--natuurkunde-knop-uitgeschakeld-dekking); cursor: not-allowed; }
 .button:focus-visible, select:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
 .visual-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 18px; }
-.visual-panel { min-width: 0; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--border); border-radius: 16px; background: #fcfdfb; }
-.scene-panel { background: #f0f3ec; }
+.visual-panel { min-width: 0; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.scene-panel { background: var(--natuurkunde-tekening-gloed); }
 .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .panel-heading h2, .explanation h2 { margin: 0; font-size: 1.25rem; }
-.direction-label { padding: 4px 10px; border-radius: 999px; background: #eaf5ee; color: var(--green-deep); font-size: 0.83rem; font-weight: 700; white-space: nowrap; }
+.direction-label { padding: 4px 10px; border-radius: 999px; background: var(--natuurkunde-uitleg); color: var(--green-deep); font-size: 0.83rem; font-weight: 700; white-space: nowrap; }
 .illustration { margin-top: 16px; overflow: hidden; border-radius: 14px; }
 .illustration svg { display: block; width: 100%; height: auto; }
 .illustration svg[hidden] { display: none; }
@@ -79,13 +78,13 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: 1.3; }
 .ski-trail-dot[hidden] { display: none; }
 .scene-caption, .chart-status { margin: 12px 0 0; color: var(--muted); font-size: 0.85rem; }
 .readouts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.readouts div { min-width: 115px; padding: 8px 12px; border-radius: 9px; background: #eaf5ee; }
+.readouts div { min-width: 115px; padding: 8px 12px; border-radius: 9px; background: var(--natuurkunde-uitleg); }
 .readouts span, .readouts strong { display: block; }
 .readouts span { color: var(--muted); font-size: 0.78rem; }
 .readouts strong { color: var(--green-deep); font: 700 1.05rem var(--font-heading); }
 .chart-container { position: relative; height: 340px; margin-top: 14px; }
 .chart-container.skier-chart { width: min(100%, 250px); height: 260px; }
-.explanation { display: flex; gap: 14px; margin-top: 18px; padding: 20px; border: 1px solid #d6e8dc; border-radius: 16px; background: #eaf5ee; }
+.explanation { display: flex; gap: 14px; margin-top: 18px; padding: 20px; border: 1px solid var(--natuurkunde-rand-uitleg); border-radius: 16px; background: var(--natuurkunde-uitleg); }
 .explanation-icon { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: var(--lime); color: var(--green-deep); font-size: 1.2rem; font-weight: 700; }
 .explanation h3 { margin: 12px 0 4px; color: var(--green-deep); font-size: 1rem; }
 .explanation p:last-child { margin: 0; }
@@ -103,11 +102,10 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: 1.3; }
     .skier-layout .illustration { max-width: none; }
 }
 @media (max-width: 650px) {
-    .header-inner, .page-shell { width: min(100% - 32px, 1240px); }
+    .page-shell { width: min(100% - 32px, 1240px); }
     .page-shell { padding-block: 32px 48px; }
     .chart-container { height: 280px; }
     .chart-container.skier-chart { height: 230px; }
-    .control-bar { padding-inline: 16px; }
 }
 
 body {
@@ -117,7 +115,6 @@ body {
     min-height: 0;
     flex-direction: column;
     overflow: hidden;
-    padding-bottom: 0;
     line-height: 1.45;
 }
 
@@ -126,15 +123,13 @@ body {
 }
 
 .site-header { flex: 0 0 auto; }
-.header-inner { width: min(100% - 40px, 1360px); min-height: 62px; }
+.header-inner { min-height: 62px; }
 .lesson {
     display: grid;
-    width: min(100% - 40px, 1360px);
     min-height: 0;
     flex: 1 1 auto;
-    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-rows: minmax(0, 1fr) auto;
     gap: 10px;
-    margin-inline: auto;
     padding-block: 10px 12px;
 }
 .work-area {
@@ -151,7 +146,7 @@ body {
     padding: 18px;
     border: 1px solid var(--border);
     border-radius: 18px;
-    background: #f0f3ec;
+    background: var(--natuurkunde-opdracht);
 }
 .task-panel h2, .learning-goals h3 {
     margin: 0;
@@ -159,16 +154,16 @@ body {
     font-size: 1.15rem;
     line-height: 1.3;
 }
-.assignment-intro { margin: 0; color: #435b5b; font-size: 0.9rem; }
+.assignment-intro { margin: 0; color: var(--natuurkunde-tekst-lopend); font-size: 0.9rem; }
 .learning-goals {
     margin: 0;
     padding: 12px;
-    border: 1px solid #dfe7d9;
+    border: 1px solid var(--natuurkunde-rand-opdrachtvak);
     border-radius: 12px;
-    background: rgb(255 255 255 / 78%);
+    background: var(--natuurkunde-opdrachtvak);
 }
 .learning-goals h3 { margin-bottom: 5px; font-size: 0.95rem; }
-.learning-goals p { margin: 0; color: #435b5b; font-size: 0.86rem; }
+.learning-goals p { margin: 0; color: var(--natuurkunde-tekst-lopend); font-size: 0.86rem; }
 .diagram-area {
     display: flex;
     min-width: 0;
@@ -228,16 +223,6 @@ body {
 .explanation h2 { font-size: 1.02rem; }
 .explanation h3 { margin-top: 5px; font-size: 0.9rem; }
 .explanation p:last-child { font-size: 0.84rem; line-height: 1.4; }
-.control-bar {
-    position: static;
-    z-index: auto;
-    max-height: none;
-    overflow: visible;
-    padding: 8px 12px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: 0 8px 24px rgb(23 43 58 / 5%);
-}
 .playback-controls { align-items: end; gap: 8px; }
 .scene-picker select, .speed-picker select { min-height: 40px; font-size: 0.88rem; }
 .button { min-height: 40px; padding: 7px 12px; }
@@ -259,7 +244,7 @@ body {
     .lesson {
         min-height: 0;
         flex: 0 0 auto;
-        grid-template-rows: auto auto auto;
+        grid-template-rows: auto auto;
     }
     .work-area { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
     .task-panel {
@@ -283,11 +268,10 @@ body {
     @supports (height: 100dvh) {
         body { min-height: 100dvh; }
     }
-    .header-inner, .lesson { width: min(100% - 24px, 1360px); }
     .lesson {
         min-height: 0;
         flex: 0 0 auto;
-        grid-template-rows: auto auto auto;
+        grid-template-rows: auto auto;
         gap: 8px;
         padding-block: 8px 10px;
     }
@@ -303,14 +287,11 @@ body {
     .illustration #lift-scene { height: min(48vh, 300px); }
     .chart-container { height: 250px; min-height: 250px; flex: 0 0 auto; }
     .chart-container.skier-chart { height: 230px; min-height: 230px; }
-    .control-bar { padding: 8px; }
     .playback-controls { align-items: stretch; }
-    .scene-picker, .speed-picker { flex: 1 1 150px; }
-    .button { flex: 1 1 125px; }
+    .scene-picker, .speed-picker { flex: 1 1 85px; }
+    .button { flex: 1 1 100px; }
 }
 
 @media (max-width: 400px) {
-    .header-inner, .lesson { width: min(100% - 20px, 1360px); }
     .playback-controls { gap: 6px; }
-    .button { flex-basis: 100%; }
 }

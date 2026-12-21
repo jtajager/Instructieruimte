@@ -1,0 +1,346 @@
+:root {
+    color-scheme: light;
+    --font-body: "DM Sans", Arial, sans-serif;
+    --font-heading: "Manrope", Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    min-width: 280px;
+    min-height: 100vh;
+    flex-direction: column;
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 85% 10%, var(--natuurkunde-achtergrond-gloed), transparent 29rem),
+        var(--natuurkunde-pagina);
+    color: var(--natuurkunde-tekst);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+a {
+    color: inherit;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--natuurkunde-focus);
+    outline-offset: 4px;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--natuurkunde-rand);
+    background: var(--natuurkunde-header);
+}
+
+.header-inner,
+.page-shell {
+    width: min(100% - 40px, 1080px);
+    margin-inline: auto;
+}
+
+.header-inner {
+    position: relative;
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: center;
+}
+
+.instructieruimte-link {
+    position: absolute;
+    left: 0;
+    color: var(--natuurkunde-tekst-gedempt);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.instructieruimte-link:hover {
+    color: var(--natuurkunde-tekst);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--natuurkunde-tekst);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.brand-mark {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--natuurkunde-accent);
+    color: var(--natuurkunde-tekst);
+    font-size: 19px;
+    line-height: 1;
+}
+
+.page-shell {
+    flex: 1;
+    padding-block: 64px 72px;
+}
+
+.intro {
+    max-width: 720px;
+    margin: 0 auto 54px;
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: var(--natuurkunde-groen);
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--natuurkunde-tekst);
+    font-family: var(--font-heading);
+    line-height: 1.25;
+}
+
+h1 {
+    margin-bottom: 14px;
+    font-size: clamp(2.2rem, 5vw, 3.45rem);
+    letter-spacing: -0.045em;
+}
+
+.intro-copy {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--natuurkunde-tekst-lopend);
+    font-size: 1.08rem;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 5px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+    font-size: 1.55rem;
+}
+
+.section-note {
+    margin-bottom: 3px;
+    color: var(--natuurkunde-tekst-gedempt);
+    font-size: 0.9rem;
+}
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.app-card {
+    position: relative;
+    display: flex;
+    min-height: 300px;
+    flex-direction: column;
+    padding: 24px;
+    overflow: hidden;
+    border: 1px solid var(--natuurkunde-rand);
+    border-radius: 18px;
+    background: var(--natuurkunde-wit);
+    box-shadow: 0 8px 24px var(--natuurkunde-schaduw-home-kaart);
+    text-decoration: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.app-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--natuurkunde-rand-home-hover);
+    box-shadow: 0 14px 32px var(--natuurkunde-schaduw-home-hover);
+}
+
+.card-topline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.app-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--natuurkunde-opdracht);
+    color: var(--natuurkunde-tekst);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.graph-icon {
+    font-size: 1rem;
+    line-height: 0.9;
+}
+
+.app-status {
+    padding: 5px 10px;
+    border: 1px solid var(--natuurkunde-rand-opdrachtvak);
+    border-radius: 999px;
+    background: var(--natuurkunde-opdracht);
+    color: var(--natuurkunde-tekst);
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.app-category {
+    margin-bottom: 7px;
+    color: var(--natuurkunde-groen);
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.app-card h3 {
+    margin-bottom: 9px;
+    font-size: 1.22rem;
+}
+
+.app-description {
+    margin-bottom: 22px;
+    color: var(--natuurkunde-tekst-lopend);
+    font-size: 0.91rem;
+    line-height: 1.6;
+}
+
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    color: var(--natuurkunde-groen);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.card-link span {
+    font-size: 1.1rem;
+    transition: transform 160ms ease;
+}
+
+.app-card:hover .card-link span {
+    transform: translateX(4px);
+}
+
+@media (max-width: 850px) {
+    .app-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .header-inner,
+    .page-shell {
+        width: min(100% - 32px, 1080px);
+    }
+
+    .header-inner {
+        min-height: 66px;
+        flex-direction: column;
+        gap: 8px;
+        padding-block: 12px;
+    }
+
+    .instructieruimte-link {
+        position: static;
+        align-self: flex-start;
+    }
+
+    .brand {
+        gap: 7px;
+        font-size: 0.88rem;
+    }
+
+    .brand-mark {
+        width: 27px;
+        height: 27px;
+    }
+
+    .page-shell {
+        padding-block: 48px 54px;
+    }
+
+    .intro {
+        margin-bottom: 38px;
+    }
+
+    .intro-copy {
+        font-size: 1rem;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-note {
+        margin-top: 8px;
+    }
+
+    .app-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .app-card {
+        min-height: 270px;
+        padding: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

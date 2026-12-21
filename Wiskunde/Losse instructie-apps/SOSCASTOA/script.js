@@ -1,5 +1,6 @@
 "use strict";
 
+const mathColor = (tokenName) => getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
 const sideFormats = [
     { unit: "mm", precision: 0, min: 100, max: 800, step: 1 },
     { unit: "cm", precision: 0, min: 3, max: 20, step: 1 },
@@ -705,35 +706,35 @@ function drawTriangle(task) {
         size: 0,
         fixed: true,
         withLabel: false,
-        strokeColor: "#2764a5",
-        fillColor: "#2764a5"
+        strokeColor: mathColor("--wiskunde-blauw"),
+        fillColor: mathColor("--wiskunde-blauw")
     };
     const a = triangleBoard.create("point", [0, 0], pointOptions);
     const b = triangleBoard.create("point", [1, 0], pointOptions);
     const c = triangleBoard.create("point", [1, height], pointOptions);
-    const lineOptions = { strokeColor: "#2764a5", strokeWidth: 3, fixed: true, highlight: false };
+    const lineOptions = { strokeColor: mathColor("--wiskunde-blauw"), strokeWidth: 3, fixed: true, highlight: false };
     triangleBoard.create("segment", [a, b], lineOptions);
     triangleBoard.create("segment", [b, c], lineOptions);
     triangleBoard.create("segment", [c, a], lineOptions);
     triangleBoard.create("angle", [c, b, a], {
         radius: 0.13,
-        fillColor: "#eaf2fc",
-        strokeColor: "#647487",
+        fillColor: mathColor("--wiskunde-opdracht"),
+        strokeColor: mathColor("--wiskunde-tekst-gedempt"),
         withLabel: false,
         fixed: true,
         highlight: false
     });
 
-    triangleBoard.create("text", [-0.1, -0.16, "A"], { fixed: true, highlight: false, fontSize: 15, color: "#1d2b3a" });
-    triangleBoard.create("text", [1.04, -0.16, "B"], { fixed: true, highlight: false, fontSize: 15, color: "#1d2b3a" });
-    triangleBoard.create("text", [1.04, height + 0.08, "C"], { fixed: true, highlight: false, fontSize: 15, color: "#1d2b3a" });
+    triangleBoard.create("text", [-0.1, -0.16, "A"], { fixed: true, highlight: false, fontSize: 15, color: mathColor("--wiskunde-tekst") });
+    triangleBoard.create("text", [1.04, -0.16, "B"], { fixed: true, highlight: false, fontSize: 15, color: mathColor("--wiskunde-tekst") });
+    triangleBoard.create("text", [1.04, height + 0.08, "C"], { fixed: true, highlight: false, fontSize: 15, color: mathColor("--wiskunde-tekst") });
     const angleLabelRadius = 0.28;
     const angleLabelPosition = [
         angleLabelRadius * Math.cos(angle * Math.PI / 360),
         angleLabelRadius * Math.sin(angle * Math.PI / 360)
     ];
     triangleBoard.create("text", [...angleLabelPosition, task.type === "angle" ? "?" : `${task.angle}°`], {
-        fixed: true, highlight: false, fontSize: 15, color: "#1d2b3a", anchorX: "left"
+        fixed: true, highlight: false, fontSize: 15, color: mathColor("--wiskunde-tekst"), anchorX: "left"
     });
 
     const sideLabels = [
@@ -756,7 +757,7 @@ function drawTriangle(task) {
             fixed: true,
             highlight: false,
             fontSize: 13,
-            color: "#1d2b3a",
+            color: mathColor("--wiskunde-tekst"),
             anchorX: side.name === "opposite" ? "left" : "middle"
         });
     }

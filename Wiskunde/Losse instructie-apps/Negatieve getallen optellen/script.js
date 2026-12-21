@@ -1,5 +1,6 @@
 "use strict";
 
+const mathColor = (tokenName) => getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
 const form = document.getElementById("sum-form");
 const input = document.getElementById("sum-input");
 const inputError = document.getElementById("input-error");
@@ -133,27 +134,29 @@ function drawNumberLine(delta, result, description) {
         keyboard: { enabled: false }
     });
     const fixed = { fixed: true, highlight: false };
-    board.create("segment", [[min - 0.4, 0], [max + 0.4, 0]], { ...fixed, strokeColor: "#647487", strokeWidth: 2, lastArrow: true });
+    board.create("segment", [[min - 0.4, 0], [max + 0.4, 0]], { ...fixed, strokeColor: mathColor("--wiskunde-tekst-gedempt"), strokeWidth: 2, lastArrow: true });
     const pixelsPerUnit = boardElement.clientWidth / (span + 2 * padding);
     const labelSpacing = 36 / pixelsPerUnit;
     const labelInterval = [1, 2, 5, 10, 20, 50].find((interval) => interval >= labelSpacing) || 50;
     const essential = [...new Set([currentSum.first, result])].sort((a, b) => a - b);
     for (let value = min; value <= max; value += 1) {
-        board.create("segment", [[value, -0.10], [value, 0.10]], { ...fixed, strokeColor: "#647487", strokeWidth: 2 });
+        board.create("segment", [[value, -0.10], [value, 0.10]], { ...fixed, strokeColor: mathColor("--wiskunde-tekst-gedempt"), strokeWidth: 2 });
         const essentialIndex = essential.indexOf(value);
         const isEssential = essentialIndex !== -1;
         const closeToEssential = essential.some((point) => Math.abs(point - value) < labelSpacing);
         if (isEssential || (value % labelInterval === 0 && !closeToEssential)) {
             const lowerLabel = essentialIndex === 1 && (essential[1] - essential[0]) < labelSpacing;
-            board.create("text", [value, lowerLabel ? -0.8 : -0.35, displayNumber(value)], { ...fixed, anchorX: "middle", anchorY: "top", fontSize: 14, strokeColor: "#1d2b3a", cssClass: "line-number" });
+            board.create("text", [value, lowerLabel ? -0.8 : -0.35, displayNumber(value)], { ...fixed, anchorX: "middle", anchorY: "top", fontSize: 14, strokeColor: mathColor("--wiskunde-tekst"), cssClass: "line-number" });
         }
     }
     if (step >= 0) {
-        board.create("point", [currentSum.first, 0], { ...fixed, name: "", size: 5, strokeColor: "#2764a5", fillColor: "#2764a5" });
+        board.create("point", [currentSum.first, 0], { ...fixed, name: "", size: 5, strokeColor: mathColor("--wiskunde-blauw"), fillColor: mathColor("--wiskunde-blauw") });
     }
     if (step >= 1 && delta !== 0) {
         const direction = Math.sign(delta);
-        const arrowColor = needsRewrite() || currentSum.operator === "-" ? "#c33b3b" : "#18804e";
+        const arrowColor = needsRewrite() || currentSum.operator === "-"
+            ? mathColor("--wiskunde-negatief-bewerking")
+            : mathColor("--wiskunde-positief-bewerking");
         const center = (min + max) / 2;
         const halfLength = (span + 2 * padding) * 0.09;
         board.create("segment", [[center - direction * halfLength, 3.05], [center + direction * halfLength, 3.05]], { ...fixed, strokeColor: arrowColor, strokeWidth: 3, lastArrow: true });
@@ -165,11 +168,11 @@ function drawNumberLine(delta, result, description) {
             (t) => start + delta * t,
             (t) => 0.08 + 2.2 * 4 * t * (1 - t),
             0, 1
-        ], { ...fixed, strokeColor: "#2764a5", strokeWidth: 3, lastArrow: true });
-        board.create("text", [(start + result) / 2, 2.55, `${Math.abs(delta)} ${Math.abs(delta) === 1 ? "stap" : "stappen"}`], { ...fixed, anchorX: "middle", fontSize: 15, strokeColor: "#2764a5" });
+        ], { ...fixed, strokeColor: mathColor("--wiskunde-blauw"), strokeWidth: 3, lastArrow: true });
+        board.create("text", [(start + result) / 2, 2.55, `${Math.abs(delta)} ${Math.abs(delta) === 1 ? "stap" : "stappen"}`], { ...fixed, anchorX: "middle", fontSize: 15, strokeColor: mathColor("--wiskunde-blauw") });
     }
     if (step === 3 && delta !== 0) {
-        board.create("point", [result, 0], { ...fixed, name: "", size: 5, strokeColor: "#1d2b3a", fillColor: "#1d2b3a" });
+        board.create("point", [result, 0], { ...fixed, name: "", size: 5, strokeColor: mathColor("--wiskunde-tekst"), fillColor: mathColor("--wiskunde-tekst") });
     }
     boardElement.setAttribute("aria-label", `Getallenlijn van ${displayNumber(min)} tot ${displayNumber(max)}. ${description}`);
 }

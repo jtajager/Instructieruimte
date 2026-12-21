@@ -1,3 +1,4 @@
+const mathColor = (tokenName) => getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
 let currentEquation = "2x + 20 = 3x + 14";
 const explanationState = { step: 0 };
 const equationForm = document.querySelector("#equation-form");
@@ -81,7 +82,9 @@ function renderWrittenWork(rows) {
             ? expressionCells(row.right)
             : operationCells(row.right, row.rightTarget);
         const equals = row.type === "equation" ? "=" : "";
-        const color = row.type === "equation" ? "black" : "#3f78ae";
+        const color = row.type === "equation"
+            ? mathColor("--wiskunde-tekst")
+            : mathColor("--wiskunde-uitwerking-bewerking");
         const cells = [...left, equals, ...right]
             .map((cell) => cell ? `\\color{${color}}{${cell}}` : "");
         return cells.join(" & ");

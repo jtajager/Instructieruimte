@@ -1,13 +1,13 @@
 :root {
     color-scheme: light;
-    --page: #fbfaf6;
-    --surface: #ffffff;
-    --green: #176b57;
-    --green-deep: #105744;
-    --lime: #d5ef6b;
-    --ink: #172b3a;
-    --muted: #687985;
-    --border: #e6e9e3;
+    --page: var(--natuurkunde-pagina);
+    --surface: var(--natuurkunde-wit);
+    --green: var(--natuurkunde-groen);
+    --green-deep: var(--natuurkunde-tekst);
+    --lime: var(--natuurkunde-accent);
+    --ink: var(--natuurkunde-tekst);
+    --muted: var(--natuurkunde-tekst-gedempt);
+    --border: var(--natuurkunde-rand);
     --font-body: "DM Sans", Arial, sans-serif;
     --font-heading: "Manrope", Arial, sans-serif;
 }
@@ -21,14 +21,13 @@ html {
 }
 
 body {
-    min-width: 320px;
+    min-width: 280px;
     margin: 0;
     background: var(--page);
     color: var(--ink);
     font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.65;
-    padding-bottom: 72px;
 }
 
 a {
@@ -37,13 +36,7 @@ a {
 
 .site-header {
     border-bottom: 1px solid var(--border);
-    background: rgb(255 255 255 / 82%);
-}
-
-.header-inner,
-.page-shell {
-    width: min(100% - 40px, 1000px);
-    margin-inline: auto;
+    background: var(--natuurkunde-header);
 }
 
 .header-inner {
@@ -81,7 +74,7 @@ a {
 }
 
 .brand-dot {
-    color: var(--green);
+    color: var(--green-deep);
 }
 
 .header-label {
@@ -98,6 +91,7 @@ a {
     padding-block: 20px 16px;
 }
 
+.task-panel,
 .explanation,
 .final-step-note,
 .drawing {
@@ -112,22 +106,36 @@ h1 {
     line-height: 1.3;
 }
 
-.work-area {
-    display: grid;
-    grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
-    gap: 18px;
-    align-items: start;
-}
-
 .explanation-column {
     display: grid;
     gap: 18px;
 }
 
+.task-panel,
 .explanation,
 .final-step-note,
 .drawing {
     padding: 22px;
+}
+
+.task-panel {
+    background: var(--natuurkunde-opdracht);
+}
+
+.task-panel h2 {
+    margin: 0;
+    font: 700 1.2rem var(--font-heading);
+}
+
+.task-panel p {
+    margin: 8px 0 0;
+    color: var(--natuurkunde-tekst-lopend);
+}
+
+.explanation,
+.final-step-note {
+    border-color: var(--natuurkunde-rand-uitleg);
+    background: var(--natuurkunde-uitleg);
 }
 
 .explanation h2 {
@@ -144,7 +152,7 @@ h1 {
 
 .final-step-note.is-active {
     border-color: var(--green);
-    background: #eaf5ee;
+    background: var(--natuurkunde-uitleg);
     box-shadow: inset 3px 0 var(--green);
 }
 
@@ -172,7 +180,7 @@ h1 {
 }
 
 .instruction-list li.is-active {
-    background: #eaf5ee;
+    background: var(--natuurkunde-opdracht);
     color: var(--green-deep);
     box-shadow: inset 3px 0 var(--green);
 }
@@ -188,7 +196,7 @@ h1 {
     flex: 0 0 auto;
     padding: 1px 5px;
     border-radius: 5px;
-    background: #eaf5ee;
+    background: var(--natuurkunde-opdracht);
     color: var(--green-deep);
     font-size: 0.7rem;
     font-weight: 700;
@@ -236,7 +244,7 @@ h1 {
     height: auto;
     max-height: 570px;
     border-radius: 12px;
-    background: #f0f3ec;
+    background: var(--surface);
     font-family: var(--font-body);
 }
 
@@ -390,24 +398,16 @@ h1 {
 
 .driver-label {
     paint-order: stroke;
-    stroke: #f0f3ec;
+    stroke: var(--surface);
     stroke-linejoin: round;
     stroke-width: 3px;
 }
 
 .step-controls {
-    position: fixed;
-    z-index: 10;
-    right: 0;
-    bottom: 0;
-    left: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: 8px 12px;
-    padding: 12px 16px;
-    border-top: 1px solid var(--border);
-    background: var(--surface);
 }
 
 .keyboard-help {
@@ -424,7 +424,7 @@ h1 {
     border: 1px solid var(--border);
     border-radius: 9px;
     background: var(--surface);
-    color: var(--green);
+    color: var(--green-deep);
     font: 700 0.85rem var(--font-body);
     cursor: pointer;
 }
@@ -466,7 +466,7 @@ h1 {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     gap: 8px 12px;
 }
 
@@ -477,27 +477,33 @@ h1 {
     white-space: nowrap;
 }
 
+.step-controls .keyboard-help-button span {
+    color: inherit;
+    font: inherit;
+}
+
 .step-button {
     min-height: 42px;
     padding: 8px 16px;
-    border: 1px solid var(--green);
+    border: 1px solid var(--natuurkunde-rand-knop-licht);
     border-radius: 9px;
     font: 700 0.9rem var(--font-body);
     cursor: pointer;
 }
 
 .step-button.primary {
-    background: var(--green);
+    border-color: var(--natuurkunde-knop-donker);
+    background: var(--natuurkunde-knop-donker);
     color: var(--surface);
 }
 
 .step-button.secondary {
-    background: var(--surface);
-    color: var(--green);
+    background: var(--natuurkunde-uitleg);
+    color: var(--natuurkunde-knop-licht-tekst);
 }
 
 .step-button:disabled {
-    opacity: 0.5;
+    opacity: var(--natuurkunde-knop-uitgeschakeld-dekking);
     cursor: not-allowed;
 }
 
@@ -507,15 +513,6 @@ h1 {
 }
 
 @media (max-width: 1100px) {
-    body {
-        padding-bottom: 100px;
-    }
-
-    .step-controls {
-        grid-template-columns: 1fr;
-        gap: 4px;
-    }
-
     .diagram-container {
         width: min(100%, max(200px, calc(144.737vh - 375px)));
     }
@@ -539,15 +536,6 @@ h1 {
 }
 
 @media (max-width: 650px) {
-    body {
-        padding-bottom: 150px;
-    }
-
-    .header-inner,
-    .page-shell {
-        width: min(100% - 32px, 1000px);
-    }
-
     .header-inner {
         min-height: 66px;
     }
@@ -565,18 +553,11 @@ h1 {
         padding-block: 12px;
     }
 
-    .work-area {
-        grid-template-columns: 1fr;
-    }
-
+    .task-panel,
     .explanation,
     .final-step-note,
     .drawing {
         padding: 18px;
-    }
-
-    .step-controls {
-        padding: 8px;
     }
 
     .step-actions {
@@ -601,16 +582,8 @@ h1 {
 }
 
 @media (max-width: 400px) and (max-height: 650px) {
-    body {
-        padding-bottom: 93px;
-    }
-
     .page-shell {
         padding-block: 8px;
-    }
-
-    .work-area {
-        gap: 8px;
     }
 
     .explanation-column {
@@ -645,7 +618,6 @@ h1 {
 
     .step-controls {
         gap: 4px;
-        padding: 6px;
     }
 
     .keyboard-help-button {

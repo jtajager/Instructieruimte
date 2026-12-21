@@ -1,0 +1,92 @@
+.natuurkunde-schermbreedte {
+    width: min(100% - 40px, 1360px);
+    margin-inline: auto;
+}
+
+.natuurkunde-indeling {
+    display: grid;
+    flex: 1 0 auto;
+    grid-template-columns: minmax(300px, 0.37fr) minmax(0, 1fr);
+    gap: 12px 14px;
+}
+
+.natuurkunde-indeling--uitleg-onder {
+    grid-template-areas:
+        "opdracht tekening"
+        "uitleg uitleg";
+    grid-template-rows: minmax(300px, 1fr) auto;
+}
+
+.natuurkunde-indeling--opdracht-boven {
+    grid-template-areas:
+        "opdracht opdracht"
+        "uitleg tekening";
+    grid-template-rows: auto minmax(300px, 1fr);
+}
+
+.natuurkunde-indeling > .natuurkunde-opdracht {
+    grid-area: opdracht;
+    min-width: 0;
+}
+
+.natuurkunde-indeling > .natuurkunde-tekening {
+    grid-area: tekening;
+    min-width: 0;
+}
+
+.natuurkunde-indeling > .natuurkunde-uitleg {
+    grid-area: uitleg;
+    min-width: 0;
+}
+
+body:has(.natuurkunde-knoppenbalk) {
+    padding-bottom: var(--natuurkunde-knoppenbalk-hoogte, 240px);
+}
+
+.natuurkunde-knoppenbalk {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    min-width: 0;
+    padding: 12px max(16px, calc((100% - 1360px) / 2)) calc(12px + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid var(--natuurkunde-rand);
+    border-radius: 0;
+    background: rgb(255 255 255 / 96%);
+    box-shadow: 0 -8px 24px var(--natuurkunde-schaduw-knoppenbalk);
+}
+
+@media (max-width: 900px) {
+    .natuurkunde-indeling {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .natuurkunde-indeling--uitleg-onder {
+        grid-template-areas:
+            "opdracht"
+            "tekening"
+            "uitleg";
+        grid-template-rows: auto minmax(240px, 1fr) auto;
+    }
+
+    .natuurkunde-indeling--opdracht-boven {
+        grid-template-areas:
+            "opdracht"
+            "uitleg"
+            "tekening";
+        grid-template-rows: auto auto minmax(240px, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .natuurkunde-schermbreedte {
+        width: min(100% - 24px, 1360px);
+    }
+
+    .natuurkunde-knoppenbalk {
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+}
