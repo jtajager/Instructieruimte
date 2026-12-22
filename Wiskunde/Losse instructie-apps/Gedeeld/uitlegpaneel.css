@@ -1,0 +1,173 @@
+.site-header .header-inner:has(.header-actions) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+}
+
+.site-header .header-inner:has(.header-actions) .header-navigation {
+    position: static;
+    min-width: 0;
+}
+
+.site-header .header-inner:has(.header-actions) .header-navigation .brand {
+    position: static;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+}
+
+.help-tab {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border: 1px solid var(--wiskunde-blauw);
+    border-radius: 9px;
+    background: var(--wiskunde-blauw);
+    color: var(--wiskunde-wit);
+    font: 700 var(--wiskunde-lettergrootte-knop) var(--wiskunde-lettertype-lopend);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.help-tab:hover {
+    border-color: var(--wiskunde-blauw-hover-donker);
+    background: var(--wiskunde-blauw-hover-donker);
+}
+
+.help-tab:focus-visible,
+.app-help-close:focus-visible {
+    outline: 3px solid var(--wiskunde-focus);
+    outline-offset: 3px;
+}
+
+.app-help-panel {
+    position: fixed;
+    z-index: 90;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(420px, calc(100vw - 24px));
+    padding: 24px;
+    overflow-y: auto;
+    border-left: 1px solid var(--wiskunde-rand-zacht);
+    background: var(--wiskunde-wit);
+    box-shadow: -12px 0 32px var(--wiskunde-schaduw-menu);
+    transform: translateX(102%);
+    transition: transform 220ms ease;
+}
+
+.app-help-panel.is-open {
+    transform: translateX(0);
+}
+
+.app-help-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.app-help-heading h2 {
+    margin: 0;
+    color: var(--wiskunde-tekst);
+    font-family: var(--wiskunde-lettertype-kop);
+    font-size: 1.35rem;
+}
+
+.app-help-close {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    border: 1px solid var(--wiskunde-rand-controle);
+    border-radius: 50%;
+    background: var(--wiskunde-uitleg);
+    color: var(--wiskunde-tekst);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.app-help-panel h3 {
+    margin: 22px 0 8px;
+    color: var(--wiskunde-blauw);
+    font-family: var(--wiskunde-lettertype-kop);
+    font-size: 1rem;
+}
+
+.app-help-panel p,
+.app-help-panel li {
+    color: var(--wiskunde-tekst);
+    font-family: var(--wiskunde-lettertype-lopend);
+    font-size: 0.94rem;
+    line-height: 1.65;
+}
+
+.app-help-panel ol,
+.app-help-panel ul {
+    padding-left: 1.35rem;
+}
+
+.app-help-panel li + li {
+    margin-top: 8px;
+}
+
+.app-help-backdrop {
+    position: fixed;
+    z-index: 85;
+    inset: 0;
+    background: var(--wiskunde-focus-zacht);
+}
+
+@media (max-width: 680px) {
+    .site-header .header-inner:has(.header-actions) {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 12px;
+        padding-block: 12px;
+    }
+
+    .site-header .header-inner:has(.header-actions) .header-navigation {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .site-header .header-inner:has(.header-actions) .header-label {
+        grid-column: 1;
+        grid-row: 2;
+        min-width: 0;
+        margin: 0;
+        text-align: left;
+    }
+
+    .header-actions {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+
+@media (max-width: 380px) {
+    .help-tab {
+        min-height: 36px;
+        padding-inline: 9px;
+        font-size: var(--wiskunde-lettergrootte-knop-smal);
+    }
+
+    .app-help-panel {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-help-panel {
+        transition-duration: 0.01ms;
+    }
+}

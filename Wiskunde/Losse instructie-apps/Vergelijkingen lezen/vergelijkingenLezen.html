@@ -13,11 +13,30 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
     <link rel="stylesheet" href="../../../Gedeeld/toetsenbord.css">
+    <link rel="stylesheet" href="../Gedeeld/uitlegpaneel.css">
+    <link rel="stylesheet" href="../../../Gedeeld/feedback.css">
     <script defer src="../../../Gedeeld/js/toetsenbord.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script defer src="script.js"></script>
+    <script defer src="../Gedeeld/uitlegpaneel.js"></script>
 </head>
 <body>
+    <aside class="app-help-panel" id="app-help-panel" role="dialog" aria-modal="true" aria-labelledby="app-help-title" aria-hidden="true" inert>
+        <div class="app-help-heading">
+            <h2 id="app-help-title">App-uitleg: vergelijkingen lezen</h2>
+            <button class="app-help-close" id="app-help-close" type="button" aria-label="App-uitleg sluiten">×</button>
+        </div>
+        <p>In deze app ontdek je hoe een vergelijking verschilt van een gewone rekensom en hoe je een onbekend getal kunt vinden.</p>
+        <h3>Zo werkt het</h3>
+        <ol>
+            <li>Lees de vergelijking en de uitleg die bij de huidige stap staat.</li>
+            <li>Kies <strong>Volgende stap</strong> om te zien hoe de som wordt omgeschreven en hoe de onbekende ontstaat.</li>
+            <li>Gebruik <strong>Terug</strong> om een vorige stap opnieuw te bekijken of <strong>Opnieuw</strong> om vanaf het begin te starten.</li>
+            <li>Met de keuzelijst <strong>Onderdeel</strong> kun je naar een ander deel van de uitleg gaan.</li>
+        </ol>
+        <p>Een vergelijking zegt dat twee uitdrukkingen even groot zijn. Dezelfde bewerking aan beide kanten houdt die gelijkheid in stand.</p>
+    </aside>
+    <div class="app-help-backdrop" id="app-help-backdrop" hidden></div>
     <header class="site-header">
         <div class="header-inner">
             <nav class="header-navigation" aria-label="Paginanavigatie">
@@ -28,6 +47,10 @@
                 <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
             </nav>
             <p class="header-label">Vergelijkingen lezen</p>
+            <div class="header-actions">
+                <button class="help-tab" id="help-tab" type="button" aria-controls="app-help-panel" aria-expanded="false">App-uitleg</button>
+                <a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeZSQgIsTa2U7tpUhI7RBcHPB8kOdfjOD8bzc60AQ_4Vd99sQ/viewform?usp=pp_url&amp;entry.747592377=Vergelijkingen%20lezen" target="_blank" rel="noopener noreferrer" aria-label="Feedback geven (opent in een nieuw tabblad)">Feedback</a>
+            </div>
         </div>
     </header>
 

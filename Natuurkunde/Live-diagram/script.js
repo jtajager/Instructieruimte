@@ -13,11 +13,12 @@ const positionValue = document.querySelector("#position-value");
 const velocityValue = document.querySelector("#velocity-value");
 const accelerationValue = document.querySelector("#acceleration-value");
 const roadDistance = document.querySelector("#road-distance");
-const roadStampInterval = document.querySelector("#road-stamp-interval");
 const road = document.querySelector("#road");
 const startButton = document.querySelector("#start-button");
 const startIcon = document.querySelector("#start-icon");
+const startLabel = document.querySelector("#start-label");
 const stepButton = document.querySelector("#step-button");
+const backButton = document.querySelector("#back-button");
 const resetButton = document.querySelector("#reset-button");
 const constantParameters = document.querySelector("#constant-parameters");
 const constantSpeedInput = document.querySelector("#constant-speed");
@@ -45,13 +46,13 @@ const movementParameters = {
 const parameterInputs = [...new Set(Object.values(movementParameters)
     .flatMap(({ startSpeed, endSpeed, duration }) => [startSpeed, endSpeed, duration]))];
 const parameterError = document.querySelector("#parameter-error");
-const chartStatus = document.querySelector("#chart-status");
-const explanation = document.querySelector("#explanation");
+const chartStatus = { set textContent(_value) {} };
 const explanationText = document.querySelector("#explanation-text");
+const learningGoalsToggle = document.querySelector("#learning-goals-toggle");
+const learningGoals = document.querySelector("#learning-goals");
 const chartCanvas = document.querySelector("#position-chart");
 const velocityCanvas = document.querySelector("#velocity-chart");
 const accelerationCanvas = document.querySelector("#acceleration-chart");
-const infoButton = document.querySelector(".info-button");
 const roadStamps = document.querySelector("#road-stamps");
 const diagramGrid = document.querySelector("#diagram-grid");
 const diagramToggles = [
@@ -87,18 +88,17 @@ let stepTargetSeconds = 0;
 let nextRoadStampTime = 1;
 let activeStepMotion = null;
 
-function updateTooltipSide() {
-    infoButton.classList.toggle(
-        "tooltip-right",
-        infoButton.getBoundingClientRect().left > window.innerWidth / 2
-    );
-}
+learningGoalsToggle.addEventListener("click", () => {
+    const isOpen = learningGoalsToggle.getAttribute("aria-expanded") === "true";
+    learningGoalsToggle.setAttribute("aria-expanded", String(!isOpen));
+    learningGoals.hidden = isOpen;
+});
 
-infoButton.addEventListener("pointerenter", updateTooltipSide);
-infoButton.addEventListener("focus", updateTooltipSide);
-window.addEventListener("resize", () => {
-    if (infoButton.matches(":hover, :focus-visible")) {
-        updateTooltipSide();
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && learningGoalsToggle.getAttribute("aria-expanded") === "true") {
+        learningGoalsToggle.setAttribute("aria-expanded", "false");
+        learningGoals.hidden = true;
+        learningGoalsToggle.focus();
     }
 });
 
@@ -139,7 +139,7 @@ const currentTimeLine = {
 };
 
 if (typeof Chart === "undefined") {
-    chartStatus.textContent = "De diagrammen konden niet worden geladen. Controleer je internetverbinding en laad de pagina opnieuw.";
+    if (chartStatus) chartStatus.textContent = "De diagrammen konden niet worden geladen. Controleer je internetverbinding en laad de pagina opnieuw.";
     startButton.disabled = true;
     console.error("Chart.js is niet beschikbaar; de diagrammen kunnen niet worden gestart.");
 } else {
@@ -304,7 +304,6 @@ function niceStep(maximum, divisions = 10) {
 
 function configureChartScales(motion) {
     const markerInterval = niceStep(motion.duration);
-    roadStampInterval.textContent = numberFormat.format(markerInterval);
     const positionMaximum = Math.max(motion.finalPosition / 0.85, 1);
     const velocityMaximum = niceCeiling(Math.max(motion.startSpeed, motion.endSpeed, 1) * 1.1);
     const accelerationMaximum = niceCeiling(Math.max(Math.abs(motion.acceleration) * 1.25, 1));
@@ -379,7 +378,6 @@ function initializeStepMode(motion) {
     [chart, velocityChart, accelerationChart].forEach((diagram) => {
         diagram.options.scales.x.ticks.stepSize = stepIntervalSeconds;
     });
-    roadStampInterval.textContent = numberFormat.format(stepIntervalSeconds);
     nextMarkerTime = stepIntervalSeconds;
     nextRoadStampTime = 1;
     startButton.disabled = true;
@@ -404,7 +402,6 @@ function initializeStepMode(motion) {
     updateReadouts(0, motion);
     getCharts().forEach((diagram) => diagram.update("none"));
     chartStatus.textContent = `Stapgrootte: ${numberFormat.format(stepIntervalSeconds)} s.`;
-    explanation.hidden = true;
 }
 
 function drawSteppedGraphs(motion) {
@@ -427,8 +424,7 @@ function drawSteppedGraphs(motion) {
     stepButton.disabled = true;
     stepButton.setAttribute("aria-label", "Grafieken getekend");
     chartStatus.textContent = "";
-    explanationText.textContent = createExplanation(motion);
-    explanation.hidden = false;
+    updateExplanation(elapsedSeconds, motion);
     getCharts().forEach((diagram) => diagram.update("none"));
 }
 
@@ -457,6 +453,7 @@ function advanceStep() {
         stepTargetSeconds,
         Number((elapsedSeconds + stepIntervalSeconds).toFixed(6))
     );
+    backButton.disabled = false;
     updateReadouts(elapsedSeconds, motion);
 
     if (elapsedSeconds < motion.duration - 0.000001) {
@@ -485,11 +482,49 @@ function advanceStep() {
         updateReadouts(elapsedSeconds, motion);
         stepGraphsPending = true;
         stepButton.setAttribute("aria-label", "Teken de grafieken");
-        chartStatus.textContent = `Laatste meetpunt bereikt. Druk nogmaals op ↷ om de grafieken te tekenen.`;
+        chartStatus.textContent = `Laatste meetpunt bereikt. Druk nogmaals op Volgende om de grafieken te tekenen.`;
+        updateExplanation(elapsedSeconds, motion);
     } else {
         const stepNumber = Math.round(elapsedSeconds / stepIntervalSeconds);
         chartStatus.textContent = `Stap ${stepNumber}: t = ${numberFormat.format(elapsedSeconds)} s.`;
     }
+}
+
+function retreatStep() {
+    if (!isStepMode || isRunning || (!isFinished && elapsedSeconds <= 0)) {
+        return;
+    }
+
+    if (isFinished) {
+        isFinished = false;
+        stepGraphsPending = true;
+    } else {
+        elapsedSeconds = Math.max(0, Number((elapsedSeconds - stepIntervalSeconds).toFixed(6)));
+        stepGraphsPending = false;
+    }
+
+    getCharts().forEach((diagram) => {
+        const line = diagram.data.datasets[0];
+        line.data = line.data.filter((point) => point.x <= elapsedSeconds + 0.000001 && point.x < activeStepMotion.duration - 0.000001);
+        line.showLine = false;
+        line.pointRadius = 5;
+        line.pointHoverRadius = 7;
+        const markers = diagram.data.datasets[1];
+        markers.data = markers.data.filter((point) => point.x <= elapsedSeconds + 0.000001);
+        diagram.update("none");
+    });
+    roadStamps.querySelectorAll(".road-stamp").forEach((stamp) => {
+        if (Number(stamp.dataset.time) > elapsedSeconds + 0.000001) {
+            stamp.remove();
+        }
+    });
+    layoutRoadStampLabels();
+    const lastMarker = chart.data.datasets[1].data.at(-1);
+    nextMarkerTime = Number(((lastMarker ? lastMarker.x : 0) + stepIntervalSeconds).toFixed(6));
+    stepButton.disabled = false;
+    stepButton.setAttribute("aria-label", stepGraphsPending ? "Teken de grafieken" : "Een stap vooruit");
+    backButton.disabled = elapsedSeconds <= 0 && !stepGraphsPending;
+    updateReadouts(elapsedSeconds, activeStepMotion);
 }
 
 function updateParameterControls() {
@@ -499,18 +534,26 @@ function updateParameterControls() {
     resetMovement();
 }
 
-function createExplanation(motion) {
-    const speedDescription = `De snelheid verandert van ${numberFormat.format(motion.startSpeed)} m/s naar ${numberFormat.format(motion.endSpeed)} m/s.`;
-
-    if (movementSelect.value === "constant") {
-        return `In het s-t-diagram is de lijn recht: de snelheid blijft ${numberFormat.format(motion.startSpeed)} m/s. In het v-t-diagram is de lijn horizontaal. In het a-t-diagram staat de lijn op 0 m/s², want de snelheid verandert niet.`;
+function updateExplanation(time, motion) {
+    if (motion.error) {
+        explanationText.textContent = motion.error;
+        return;
     }
 
-    if (movementSelect.value === "accelerating") {
-        return `In het s-t-diagram wordt de lijn steeds steiler. In het v-t-diagram loopt de lijn omhoog. ${speedDescription} Het a-t-diagram toont een constante versnelling van ${numberFormat.format(motion.acceleration)} m/s².`;
+    if (!hasStarted) {
+        explanationText.textContent = "Kies een beweging en start de animatie of ga stap voor stap vooruit.";
+        return;
     }
 
-    return `In het s-t-diagram wordt de lijn steeds vlakker. In het v-t-diagram loopt de lijn omlaag. ${speedDescription} Het a-t-diagram toont een constante versnelling van ${numberFormat.format(motion.acceleration)} m/s².`;
+    const current = `Bij t = ${numberFormat.format(time)} s is de plaats ${numberFormat.format(motion.positionAt(time))} m en de snelheid ${numberFormat.format(motion.velocityAt(time))} m/s.`;
+    const acceleration = numberFormat.format(motion.acceleration);
+    const trend = motion.acceleration === 0
+        ? "De (s,t)-grafiek is recht, v is constant en a = 0 m/s²."
+        : motion.acceleration > 0
+            ? `De (s,t)-grafiek wordt steiler, v stijgt en a = ${acceleration} m/s².`
+            : `De (s,t)-grafiek wordt vlakker, v daalt en a = ${acceleration} m/s².`;
+    const stepInstruction = stepGraphsPending ? " Druk nogmaals op Volgende om de grafieken te tekenen." : "";
+    explanationText.textContent = `${current} ${trend}${stepInstruction}`;
 }
 
 function updateReadouts(time, motion = selectedMovement()) {
@@ -523,6 +566,7 @@ function updateReadouts(time, motion = selectedMovement()) {
         accelerationValue.innerHTML = `0,0 <span>m/s²</span>`;
         car.style.left = `${ROAD_START_PERCENT}%`;
         roadDistance.textContent = "0 m";
+        updateExplanation(time, motion);
         return;
     }
 
@@ -539,6 +583,7 @@ function updateReadouts(time, motion = selectedMovement()) {
         `De auto rijdt van links naar rechts over een baan van ${numberFormat.format(motion.finalPosition)} meter`
     );
     car.style.left = `${trackPercent(position, motion.finalPosition)}%`;
+    updateExplanation(time, motion);
 }
 
 function trackPercent(position, finalPosition) {
@@ -551,8 +596,29 @@ function addRoadStamp(time, position, finalPosition) {
     stamp.className = "road-stamp";
     stamp.style.left = `${trackPercent(position, finalPosition)}%`;
     stamp.dataset.time = String(time);
+    const timeLabel = document.createElement("span");
+    timeLabel.className = "road-stamp-time";
+    timeLabel.textContent = `${numberFormat.format(time)} s`;
+    stamp.append(timeLabel);
     roadStamps.append(stamp);
+    layoutRoadStampLabels();
 }
+
+function layoutRoadStampLabels() {
+    const rowEnds = [];
+    roadStamps.querySelectorAll(".road-stamp-time").forEach((label) => {
+        const { left, right } = label.getBoundingClientRect();
+        let row = rowEnds.findIndex((end) => end + 2 <= left);
+        if (row === -1) {
+            row = rowEnds.length;
+        }
+        rowEnds[row] = right;
+        label.style.setProperty("--label-row", row);
+    });
+    road.style.setProperty("--road-label-rows", Math.max(1, rowEnds.length));
+}
+
+window.addEventListener("resize", layoutRoadStampLabels);
 
 function addSamplesThrough(time) {
     const motion = selectedMovement();
@@ -645,12 +711,11 @@ function finishMovement() {
     startButton.setAttribute("aria-label", "Beweging voltooid");
     startButton.setAttribute("aria-pressed", "false");
     chartStatus.textContent = "";
-    explanationText.textContent = createExplanation(selectedMovement());
-    explanation.hidden = false;
 }
 
 function setStartIcon(state) {
     startIcon.className = `player-icon player-icon-${state}`;
+    startLabel.textContent = { play: "Start", pause: "Pauze", resume: "Vervolg" }[state];
 }
 
 function animate(now) {
@@ -698,6 +763,7 @@ function startMovement() {
         accelerationChart.data.datasets[1].data = [{ x: 0, y: motion.accelerationAt(0) }];
         addRoadStamp(0, 0, motion.finalPosition);
         hasStarted = true;
+        updateExplanation(0, motion);
         chart.update("none");
         velocityChart.update("none");
         accelerationChart.update("none");
@@ -709,7 +775,6 @@ function startMovement() {
     startButton.setAttribute("aria-label", "Onderbreken");
     startButton.setAttribute("aria-pressed", "true");
     chartStatus.textContent = "De diagrammen worden punt voor punt getekend.";
-    explanation.hidden = true;
     animationFrame = window.requestAnimationFrame(animate);
 }
 
@@ -756,11 +821,13 @@ function resetMovement() {
         diagram.draw();
     });
     roadStamps.replaceChildren();
+    road.style.removeProperty("--road-label-rows");
     const motion = selectedMovement();
     parameterError.hidden = !motion.error;
     parameterError.textContent = motion.error || "";
     startButton.disabled = Boolean(motion.error);
     stepButton.disabled = Boolean(motion.error);
+    backButton.disabled = true;
     stepButton.setAttribute("aria-label", "Een stap vooruit");
     parameterInputs.forEach((input) => input.setAttribute("aria-invalid", String(!input.checkValidity())));
     if (motion.error && movementSelect.value !== "constant") {
@@ -775,8 +842,7 @@ function resetMovement() {
     setStartIcon("play");
     startButton.setAttribute("aria-label", "Start");
     startButton.setAttribute("aria-pressed", "false");
-    chartStatus.textContent = "Druk op Start voor een doorlopende beweging of gebruik ↷ om stap voor stap te bewegen.";
-    explanation.hidden = true;
+    chartStatus.textContent = "Druk op Start voor een doorlopende beweging of gebruik Volgende om stap voor stap te bewegen.";
 }
 
 function validateParameters() {
@@ -792,7 +858,6 @@ function validateParameters() {
     parameterError.textContent = motion.error || "";
     startButton.disabled = !isValid || isFinished;
     stepButton.disabled = !isValid || hasStarted || isFinished;
-    explanation.hidden = true;
 }
 
 function updateDiagramVisibility() {
@@ -815,6 +880,7 @@ function updateDiagramVisibility() {
 if (chart && velocityChart && accelerationChart) {
     startButton.addEventListener("click", startMovement);
     stepButton.addEventListener("click", advanceStep);
+    backButton.addEventListener("click", retreatStep);
     resetButton.addEventListener("click", resetMovement);
     movementSelect.addEventListener("change", updateParameterControls);
     parameterInputs.forEach((input) => input.addEventListener("input", resetMovement));

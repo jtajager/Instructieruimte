@@ -35,6 +35,8 @@ a {
 }
 
 .site-header {
+    position: relative;
+    z-index: 30;
     border-bottom: 1px solid var(--border);
     background: var(--natuurkunde-header);
 }
@@ -85,6 +87,43 @@ a {
     font-weight: 700;
     line-height: 1.25;
     text-align: center;
+}
+
+.learning-goals-toggle {
+    position: absolute;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-family: var(--font-body);
+}
+
+.learning-goals-toggle:focus-visible {
+    outline: 3px solid var(--lime);
+    outline-offset: 3px;
+}
+
+.learning-goals-caret {
+    width: 0;
+    height: 0;
+    border-top: 0.3em solid transparent;
+    border-bottom: 0.3em solid transparent;
+    border-left: 0.4em solid currentColor;
+}
+
+.learning-goals-toggle[aria-expanded="true"] .learning-goals-caret {
+    transform: rotate(90deg);
+}
+
+.site-header > .learning-goals {
+    position: absolute;
+    z-index: 40;
+    top: 100%;
+    right: max(20px, calc((100% - 1360px) / 2));
+    width: min(760px, calc(100% - 40px));
+    margin: 8px 0 0;
+    box-shadow: 0 12px 28px rgb(23 43 58 / 14%);
 }
 
 .page-shell {
@@ -139,7 +178,7 @@ body {
 
 .page-shell {
     min-height: calc(100vh - 145px);
-    padding-block: 36px 56px;
+    padding-block: 12px 20px;
 }
 
 .intro {
@@ -213,7 +252,7 @@ body {
 }
 
 .lesson-card {
-    padding: clamp(18px, 3vw, 34px);
+    padding: 10px;
     border: 1px solid var(--border);
     border-radius: 22px;
     background: var(--surface);
@@ -241,13 +280,13 @@ body {
 
 .movement-picker select {
     width: 100%;
-    min-height: 36px;
-    padding: 4px 30px 4px 10px;
-    border: 1px solid var(--border);
+    height: 40px;
+    padding: 8px 30px 8px 12px;
+    border: 1px solid #cbd6cc;
     border-radius: 9px;
     background: var(--surface);
     color: var(--ink);
-    font: 600 0.78rem var(--font-body);
+    font: 600 0.88rem var(--font-body);
 }
 
 .movement-picker select:focus-visible,
@@ -260,7 +299,7 @@ body {
 .visual-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 8px;
 }
 
 .visual-panel {
@@ -281,32 +320,33 @@ body {
     }
 }
 
+@media (max-width: 680px) {
+    .header-inner .header-navigation {
+        flex: 1 0 100%;
+        justify-content: center;
+    }
+
+    .site-header .header-inner:has(.header-navigation) .header-label {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .header-inner .learning-goals-toggle {
+        position: static;
+        flex: 0 0 auto;
+    }
+}
+
 .motion-panel {
     display: grid;
-    grid-template-areas:
-        "controls controls"
-        "diagram-toggles diagram-toggles"
-        "playback-controls road";
-    grid-template-columns: 48px minmax(0, 1fr);
-    align-items: center;
-    gap: 10px 16px;
+    grid-template-columns: minmax(0, 1fr);
     background: var(--natuurkunde-opdracht);
 }
 
-.motion-panel > .road-scene {
-    grid-area: road;
-}
-
-.motion-panel > .controls {
-    grid-area: controls;
-}
-
-.motion-panel > .diagram-toggles {
-    grid-area: diagram-toggles;
-}
-
-.motion-panel > .playback-controls {
-    grid-area: playback-controls;
+.road-panel {
+    padding: 8px;
+    background: var(--natuurkunde-tekening-gloed);
+    border-color: var(--natuurkunde-rand);
 }
 
 .panel-heading {
@@ -337,27 +377,32 @@ body {
 }
 
 .road-labels {
+    position: absolute;
+    z-index: 5;
+    bottom: 2px;
+    right: 8px;
+    left: 8px;
     display: flex;
     justify-content: space-between;
-    margin: 0 4px 8px;
     color: var(--muted);
     font-size: 0.78rem;
     font-weight: 600;
+    pointer-events: none;
 }
 
 .road {
     position: relative;
-    height: 76px;
+    height: calc(70px + var(--road-label-rows, 1) * 12px);
     border: 1px solid #dfe5dc;
     border-radius: 12px;
-    background: linear-gradient(#eaf5ee 0 50%, #dce8df 50% 100%);
+    background: linear-gradient(#dceee8 0 38px, #d0dbd2 38px 100%);
     overflow: hidden;
 }
 
 .road::after {
     position: absolute;
     z-index: 1;
-    top: 70%;
+    top: 38px;
     right: 6%;
     left: 6%;
     height: 2px;
@@ -395,7 +440,7 @@ body {
 
 .road-stamp {
     position: absolute;
-    top: 70%;
+    top: 38px;
     width: 10px;
     height: 10px;
     border: 2px solid #ffffff;
@@ -404,10 +449,22 @@ body {
     transform: translate(-50%, -50%);
 }
 
+.road-stamp-time {
+    position: absolute;
+    top: calc(8px + var(--label-row, 0) * 12px);
+    left: 50%;
+    color: var(--natuurkunde-tekst);
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
 .car {
     position: absolute;
     z-index: 4;
-    top: 70%;
+    top: 38px;
     left: 6%;
     width: 64px;
     height: 34px;
@@ -437,38 +494,99 @@ body {
     background: #d33b35;
 }
 
-.road-caption {
+.control-bar {
     display: flex;
-    justify-content: space-between;
-    margin: 7px 2px 0;
-    color: var(--muted);
-    font-size: 0.76rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
 }
 
-.road-time-note {
-    margin: 2px 2px 0;
-    color: var(--muted);
-    font-size: 0.7rem;
-    line-height: 1.4;
+.control-bar .shortcut-help {
+    align-self: center;
 }
 
-.controls {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: end;
-    gap: 6px;
-    margin-top: 0;
+.control-bar .shortcut-help-button {
+    color: var(--natuurkunde-tekst);
+    height: 40px;
+    min-height: 40px;
 }
 
-.movement-picker {
-    grid-column: 1 / -1;
+.control-settings {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
     min-width: 0;
-    width: 100%;
+}
+
+.control-settings .movement-picker {
+    width: auto;
+}
+
+.parameter-menu {
+    position: relative;
+}
+
+.parameter-menu summary {
+    height: 40px;
+    padding: 7px 12px;
+    border: 1px solid #cbd6cc;
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 0.88rem var(--font-body);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.parameter-menu summary,
+.diagram-menu summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+}
+
+.parameter-menu summary::-webkit-details-marker,
+.diagram-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.parameter-menu summary::before,
+.diagram-menu summary::before {
+    width: 0;
+    height: 0;
+    border-top: 0.3em solid transparent;
+    border-bottom: 0.3em solid transparent;
+    border-left: 0.4em solid currentColor;
+    content: "";
+}
+
+.parameter-menu[open] summary::before,
+.diagram-menu[open] summary::before {
+    transform: rotate(-90deg);
+}
+
+.parameter-menu summary:focus-visible {
+    outline: 3px solid var(--lime);
+    outline-offset: 3px;
+}
+
+.parameter-menu-content {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    width: min(460px, calc(100vw - 32px));
+    padding: 12px;
+    border: 1px solid var(--natuurkunde-rand-opdrachtvak);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 4px 16px var(--natuurkunde-schaduw-knoppenbalk);
 }
 
 .movement-parameters {
     display: flex;
-    grid-column: 1 / -1;
     align-items: center;
     flex-wrap: wrap;
     gap: 5px;
@@ -501,7 +619,7 @@ body {
 }
 
 .parameter-error {
-    grid-column: 1 / -1;
+    flex-basis: 100%;
     margin: 0;
     color: #a12e22;
     font-size: 0.76rem;
@@ -524,37 +642,29 @@ body {
 }
 
 .playback-controls {
-    display: grid;
-    grid-template-rows: repeat(3, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
     gap: 8px;
-    justify-items: center;
+    min-width: 0;
 }
 
 #start-button,
+#back-button,
 #step-button,
 #reset-button {
-    display: grid;
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    min-height: 48px;
-    place-items: center;
-    padding: 4px;
-}
-
-#start-button {
-    font-size: 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 4px 10px;
+    font-size: 0.85rem;
     line-height: 1;
-}
-
-#reset-button {
-    font-size: 1.3rem;
-    line-height: 1;
-}
-
-#step-button {
-    font-size: 1.45rem;
-    line-height: 1;
+    white-space: nowrap;
 }
 
 #start-icon {
@@ -629,23 +739,50 @@ body {
     opacity: var(--natuurkunde-knop-uitgeschakeld-dekking);
 }
 
-.diagram-toggles {
-    display: grid;
-    gap: 7px;
+.diagram-menu {
+    position: relative;
     min-width: 0;
-    min-inline-size: 0;
-    margin: 0;
-    padding: 8px 10px 10px;
-    border: 1px solid #d5ded5;
-    border-radius: 10px;
-    background: rgb(255 255 255 / 62%);
 }
 
-.diagram-toggles legend {
-    padding-inline: 4px;
-    color: var(--muted);
-    font-size: 0.72rem;
+.diagram-menu summary,
+.learning-goals-toggle {
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--natuurkunde-rand-knop-licht);
+    border-radius: 9px;
+    background: var(--natuurkunde-uitleg);
+    color: var(--natuurkunde-knop-licht-tekst);
+    font-size: 0.85rem;
     font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.diagram-menu summary {
+    height: 40px;
+    padding-block: 8px;
+}
+
+.diagram-menu summary:focus-visible {
+    outline: 3px solid var(--lime);
+    outline-offset: 3px;
+}
+
+.diagram-toggles {
+    position: absolute;
+    z-index: 1;
+    bottom: calc(100% + 8px);
+    right: 0;
+    display: grid;
+    gap: 10px;
+    min-width: 170px;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid var(--natuurkunde-rand-opdrachtvak);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 4px 16px var(--natuurkunde-schaduw-knoppenbalk);
 }
 
 .diagram-toggles label {
@@ -724,19 +861,20 @@ body {
 
 .chart-container {
     position: relative;
-    height: 290px;
+    height: clamp(217.5px, 37.5vh, 360px);
     margin-top: 0;
 }
 
 .chart-panel {
     display: grid;
-    gap: 12px;
+    gap: 8px;
+    padding: 8px;
 }
 
 .diagram-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 18px;
+    gap: 8px;
 }
 
 .diagram-grid[data-visible-count="3"] {
@@ -749,21 +887,27 @@ body {
 
 .diagram-card {
     min-width: 0;
-    padding: 18px;
+    padding: 8px;
     border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--surface);
 }
 
 .diagram-card .panel-heading {
-    min-height: 44px;
+    min-height: 36px;
+    gap: 4px;
+}
+
+.diagram-card .panel-heading h2 {
+    font-size: 0.9rem;
+    white-space: nowrap;
 }
 
 .diagram-readouts {
     display: flex;
     flex: 1 1 auto;
     justify-content: flex-end;
-    gap: 5px;
+    gap: 3px;
     min-width: 0;
 }
 
@@ -772,26 +916,10 @@ body {
     flex: 0 0 auto;
     min-width: 0;
     gap: 1px;
-    padding: 4px 6px;
+    padding: 3px 4px;
     border: 1px solid rgb(230 233 227 / 85%);
     border-radius: 8px;
     background: rgb(255 255 255 / 82%);
-}
-
-.diagram-readout-time {
-    width: 76px;
-}
-
-.diagram-readout-position {
-    width: 100px;
-}
-
-.diagram-readout-velocity {
-    width: 96px;
-}
-
-.diagram-readout-acceleration {
-    width: 116px;
 }
 
 .diagram-readout > span {
@@ -826,9 +954,9 @@ body {
 .explanation {
     display: flex;
     align-items: flex-start;
-    gap: 14px;
-    margin-top: 20px;
-    padding: 18px 20px;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 8px 12px;
     border: 1px solid var(--natuurkunde-rand-uitleg);
     border-radius: 14px;
     background: var(--natuurkunde-uitleg);
@@ -847,17 +975,50 @@ body {
 }
 
 .explanation p {
-    margin: 5px 0 0;
+    margin: 2px 0 0;
     color: var(--natuurkunde-tekst-lopend);
+    font-size: 0.88rem;
+    line-height: 1.4;
 }
 
 [hidden] {
     display: none !important;
 }
 
+@media (max-width: 1250px) {
+    .control-bar .shortcut-label {
+        display: none;
+    }
+
+}
+
+@media (min-width: 851px) and (max-height: 650px) {
+    .chart-container {
+        height: 210px;
+    }
+}
+
 @media (max-width: 850px) {
-    .controls {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .control-bar {
+        align-items: center;
+        gap: 8px 10px;
+    }
+
+    .control-settings {
+        flex: 1 1 240px;
+    }
+
+    .diagram-menu {
+        flex: 0 0 auto;
+    }
+
+    .diagram-toggles {
+        right: auto;
+        left: 0;
+    }
+
+    .control-bar .playback-controls {
+        margin-left: auto;
     }
 
     .diagram-grid[data-visible-count="3"] {
@@ -866,6 +1027,14 @@ body {
 }
 
 @media (max-width: 620px) {
+    .control-bar {
+        align-items: center;
+    }
+
+    .control-bar .playback-controls {
+        justify-content: flex-end;
+    }
+
     .diagram-grid:not([data-visible-count="1"]) {
         grid-template-columns: 1fr;
     }
@@ -875,7 +1044,7 @@ body {
     }
 
     .chart-container {
-        height: 260px;
+        height: 390px;
     }
 }
 
@@ -905,30 +1074,6 @@ body {
         align-items: center;
     }
 
-    .motion-panel {
-        grid-template-areas:
-            "controls"
-            "diagram-toggles"
-            "playback-controls road";
-        grid-template-columns: 48px minmax(0, 1fr);
-    }
-
-    .controls {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-
-    .movement-picker {
-        grid-column: 1 / -1;
-    }
-
-    .diagram-toggles {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .diagram-toggles legend {
-        grid-column: 1 / -1;
-    }
-
     .panel-heading {
         align-items: flex-start;
     }
@@ -939,7 +1084,7 @@ body {
     }
 
     .chart-container {
-        height: 230px;
+        height: 345px;
     }
 }
 

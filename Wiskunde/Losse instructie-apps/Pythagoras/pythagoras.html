@@ -13,8 +13,28 @@
     <link rel="stylesheet" href="../Gedeeld/kleuren.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
+    <link rel="stylesheet" href="../Gedeeld/uitlegpaneel.css">
+    <link rel="stylesheet" href="../../../Gedeeld/feedback.css">
+    <script defer src="../Gedeeld/uitlegpaneel.js"></script>
 </head>
 <body>
+    <aside class="app-help-panel" id="app-help-panel" role="dialog" aria-modal="true" aria-labelledby="app-help-title" aria-hidden="true" inert>
+        <div class="app-help-heading">
+            <h2 id="app-help-title">App-uitleg: de stelling van Pythagoras</h2>
+            <button class="app-help-close" id="app-help-close" type="button" aria-label="App-uitleg sluiten">×</button>
+        </div>
+        <p>Met de stelling van Pythagoras bereken je een onbekende zijde van een rechthoekige driehoek.</p>
+        <h3>Zo werkt het</h3>
+        <ol>
+            <li>Kies zelf de zijden of laat de app een driehoek genereren. Geef aan welke zijde je wilt berekenen.</li>
+            <li>Herken de rechthoekszijden aan de rechte hoek. De zijde tegenover de rechte hoek is de schuine zijde.</li>
+            <li>Gebruik <strong>a² + b² = c²</strong>, waarbij c de schuine zijde is. Is c onbekend, dan geldt c = √(a² + b²).</li>
+            <li>Is een rechthoekszijde onbekend, herschrijf dan de formule: a = √(c² − b²) of b = √(c² − a²).</li>
+            <li>Werk de stappen uit en kies <strong>Controleer</strong>. Met <strong>Toon uitwerking</strong> kun je de volledige aanpak bekijken.</li>
+        </ol>
+        <p>Let erop dat je eerst kwadrateert en pas aan het einde de wortel neemt.</p>
+    </aside>
+    <div class="app-help-backdrop" id="app-help-backdrop" hidden></div>
     <header class="site-header">
         <div class="header-inner">
             <nav class="header-navigation" aria-label="Paginanavigatie">
@@ -25,6 +45,10 @@
                 <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
             </nav>
             <p class="header-label">De stelling van Pythagoras</p>
+            <div class="header-actions">
+                <button class="help-tab" id="help-tab" type="button" aria-controls="app-help-panel" aria-expanded="false">App-uitleg</button>
+                <a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeZSQgIsTa2U7tpUhI7RBcHPB8kOdfjOD8bzc60AQ_4Vd99sQ/viewform?usp=pp_url&amp;entry.747592377=De%20stelling%20van%20Pythagoras" target="_blank" rel="noopener noreferrer" aria-label="Feedback geven (opent in een nieuw tabblad)">Feedback</a>
+            </div>
         </div>
     </header>
 

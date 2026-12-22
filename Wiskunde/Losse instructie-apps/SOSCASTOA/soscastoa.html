@@ -13,8 +13,27 @@
     <link rel="stylesheet" href="../Gedeeld/kleuren.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
+    <link rel="stylesheet" href="../Gedeeld/uitlegpaneel.css">
+    <link rel="stylesheet" href="../../../Gedeeld/feedback.css">
+    <script defer src="../Gedeeld/uitlegpaneel.js"></script>
 </head>
 <body>
+    <aside class="app-help-panel" id="app-help-panel" role="dialog" aria-modal="true" aria-labelledby="app-help-title" aria-hidden="true" inert>
+        <div class="app-help-heading">
+            <h2 id="app-help-title">App-uitleg: sinus, cosinus en tangens</h2>
+            <button class="app-help-close" id="app-help-close" type="button" aria-label="App-uitleg sluiten">×</button>
+        </div>
+        <p>Gebruik deze app om een onbekende zijde of hoek in een rechthoekige driehoek te bepalen met SOS, CAS of TOA.</p>
+        <h3>Zo werkt het</h3>
+        <ol>
+            <li>Kies bij de opdrachtinstellingen wat je wilt berekenen en welke verhouding je wilt oefenen. Maak daarna een nieuwe opdracht.</li>
+            <li>Bekijk de gegeven hoek en zijden. Bepaal welke zijde overstaand, aanliggend of de schuine zijde is ten opzichte van de bekende hoek.</li>
+            <li>Volg de stappen in de uitlegmodus. In de oefenmodus kun je zelf je uitwerking noteren en het rekenveld gebruiken.</li>
+            <li>Kies de passende verhouding: sin = overstaand / schuin (SOS), cos = aanliggend / schuin (CAS), tan = overstaand / aanliggend (TOA).</li>
+        </ol>
+        <p>Gebruik <strong>Volgende stap</strong> en <strong>Vorige stap</strong> om de uitleg te doorlopen. Controleer bij een hoekvraag of je de inverse verhouding nodig hebt.</p>
+    </aside>
+    <div class="app-help-backdrop" id="app-help-backdrop" hidden></div>
     <header class="site-header">
         <div class="header-inner">
             <nav class="header-navigation" aria-label="Paginanavigatie">
@@ -25,6 +44,10 @@
                 <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
             </nav>
             <p class="header-label">Sinus, cosinus &amp; tangens</p>
+            <div class="header-actions">
+                <button class="help-tab" id="help-tab" type="button" aria-controls="app-help-panel" aria-expanded="false">App-uitleg</button>
+                <a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeZSQgIsTa2U7tpUhI7RBcHPB8kOdfjOD8bzc60AQ_4Vd99sQ/viewform?usp=pp_url&amp;entry.747592377=Sinus%2C%20cosinus%20en%20tangens" target="_blank" rel="noopener noreferrer" aria-label="Feedback geven (opent in een nieuw tabblad)">Feedback</a>
+            </div>
         </div>
     </header>
 

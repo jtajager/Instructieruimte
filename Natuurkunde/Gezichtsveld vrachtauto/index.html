@@ -14,11 +14,24 @@
     <link rel="stylesheet" href="../Gedeeld/indeling.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../Gedeeld/navigation.css">
+    <link rel="stylesheet" href="../../Gedeeld/feedback.css">
     <script defer src="../Gedeeld/knoppenbalk.js"></script>
+    <script defer src="../Gedeeld/uitlegpaneel.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.11.1/distrib/jsxgraphcore.js"></script>
     <script defer src="script.js"></script>
 </head>
 <body>
+    <aside class="app-help-panel" id="app-help-panel" aria-labelledby="app-help-title" aria-hidden="true" inert>
+        <div class="app-help-heading">
+            <h2 id="app-help-title">Hoe werkt deze app?</h2>
+            <button class="app-help-close" id="app-help-close" type="button" aria-label="Uitleg sluiten">×</button>
+        </div>
+        <p>Onderzoek stap voor stap welk gebied de chauffeur via de rechterbuitenspiegel kan zien en of de fietser daarin valt.</p>
+        <p>Klik op <strong>Volgende stap</strong> om de constructie op te bouwen. In het uitlegvenster zie je welke handeling bij de tekening hoort. Bij het meten verschijnt een vergroting van de hoek.</p>
+        <p>Met <strong>Vorige stap</strong> ga je terug en met <strong>Opnieuw</strong> begin je van voren af aan. Gebruik eventueel de pijltjestoetsen ← en → en de toets R. Met de toetsenbordknop of T bekijk je de sneltoetsen.</p>
+    </aside>
+    <div class="app-help-backdrop" id="app-help-backdrop" hidden></div>
+
     <header class="site-header">
         <div class="header-inner natuurkunde-schermbreedte">
             <nav class="header-navigation" aria-label="Paginanavigatie">
@@ -29,6 +42,12 @@
                 <a class="instructieruimte-link" href="../../index.html">Instructieruimte</a>
             </nav>
             <h1 class="header-label">Gezichtsveld vrachtauto</h1>
+            <div class="header-actions">
+                <button class="help-tab" id="help-tab" type="button" aria-controls="app-help-panel" aria-expanded="false">
+                    <span class="help-tab-caret" aria-hidden="true"></span><span>App-uitleg</span>
+                </button>
+                <a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeZSQgIsTa2U7tpUhI7RBcHPB8kOdfjOD8bzc60AQ_4Vd99sQ/viewform?usp=pp_url&amp;entry.747592377=Gezichtsveld%20vrachtauto" target="_blank" rel="noopener noreferrer" aria-label="Feedback geven (opent in een nieuw tabblad)">Feedback</a>
+            </div>
         </div>
     </header>
 

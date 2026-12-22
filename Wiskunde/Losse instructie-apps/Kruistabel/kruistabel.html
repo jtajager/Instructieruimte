@@ -12,9 +12,28 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
     <link rel="stylesheet" href="../../../Gedeeld/toetsenbord.css">
+    <link rel="stylesheet" href="../Gedeeld/uitlegpaneel.css">
+    <link rel="stylesheet" href="../../../Gedeeld/feedback.css">
     <script defer src="../../../Gedeeld/js/toetsenbord.js"></script>
+    <script defer src="../Gedeeld/uitlegpaneel.js"></script>
 </head>
 <body>
+    <aside class="app-help-panel" id="app-help-panel" role="dialog" aria-modal="true" aria-labelledby="app-help-title" aria-hidden="true" inert>
+        <div class="app-help-heading">
+            <h2 id="app-help-title">App-uitleg: de kruistabel</h2>
+            <button class="app-help-close" id="app-help-close" type="button" aria-label="App-uitleg sluiten">×</button>
+        </div>
+        <p>Een kruistabel helpt je verhoudingen te vergelijken en onbekende waarden stap voor stap te berekenen.</p>
+        <h3>Zo werkt het</h3>
+        <ol>
+            <li>Lees de opdracht en vul de bekende waarden in de juiste rijen en kolommen in.</li>
+            <li>Vermenigvuldig of deel de waarden in een kolom om van de ene verhouding naar de andere te rekenen.</li>
+            <li>Pas dezelfde vermenigvuldiging of deling toe op de bijbehorende waarde. Zo blijft de verhouding gelijk.</li>
+            <li>Gebruik <strong>Volgende</strong> en <strong>Vorige</strong> om de uitwerking in stappen te bekijken. Met <strong>Opdrachten</strong> kies je een oefening.</li>
+        </ol>
+        <p>Controleer of de eenheden bij elkaar horen en of je antwoord past bij de oorspronkelijke verhouding.</p>
+    </aside>
+    <div class="app-help-backdrop" id="app-help-backdrop" hidden></div>
     <header class="site-header">
         <div class="header-inner">
             <nav class="header-navigation" aria-label="Paginanavigatie">
@@ -25,6 +44,10 @@
                 <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
             </nav>
             <p class="header-label">Kruistabel</p>
+            <div class="header-actions">
+                <button class="help-tab" id="help-tab" type="button" aria-controls="app-help-panel" aria-expanded="false">App-uitleg</button>
+                <a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeZSQgIsTa2U7tpUhI7RBcHPB8kOdfjOD8bzc60AQ_4Vd99sQ/viewform?usp=pp_url&amp;entry.747592377=Kruistabel" target="_blank" rel="noopener noreferrer" aria-label="Feedback geven (opent in een nieuw tabblad)">Feedback</a>
+            </div>
         </div>
     </header>
 

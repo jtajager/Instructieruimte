@@ -13,12 +13,31 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
     <link rel="stylesheet" href="../../../Gedeeld/toetsenbord.css">
+    <link rel="stylesheet" href="../Gedeeld/uitlegpaneel.css">
+    <link rel="stylesheet" href="../../../Gedeeld/feedback.css">
     <script defer src="../../../Gedeeld/js/toetsenbord.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.11.1/distrib/jsxgraphcore.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
     <script defer src="script.js"></script>
+    <script defer src="../Gedeeld/uitlegpaneel.js"></script>
 </head>
 <body>
+    <aside class="app-help-panel" id="app-help-panel" role="dialog" aria-modal="true" aria-labelledby="app-help-title" aria-hidden="true" inert>
+        <div class="app-help-heading">
+            <h2 id="app-help-title">App-uitleg: negatieve getallen optellen</h2>
+            <button class="app-help-close" id="app-help-close" type="button" aria-label="App-uitleg sluiten">×</button>
+        </div>
+        <p>Op de getallenlijn zie je hoe optellen en aftrekken met positieve en negatieve getallen werkt.</p>
+        <h3>Zo werkt het</h3>
+        <ol>
+            <li>Vul een som met twee gehele getallen in en kies <strong>Pas toe</strong>, of laat de app een opgave maken met <strong>Nieuwe opdracht</strong>.</li>
+            <li>Begin op de getallenlijn bij het eerste getal. Bij optellen beweeg je met het tweede getal mee; bij aftrekken beweeg je de andere kant op.</li>
+            <li>Volg de beweging met <strong>Volgende stap</strong> en <strong>Vorige stap</strong> tot je bij de uitkomst aankomt.</li>
+            <li>Gebruik de toetsenbordknop voor sneltoetsen. Met de wisselknop kun je de bedieningsbalk omdraaien.</li>
+        </ol>
+        <p>Bij optellen beweeg je met een positief getal naar rechts en met een negatief getal naar links. Bij aftrekken draai je de richting om.</p>
+    </aside>
+    <div class="app-help-backdrop" id="app-help-backdrop" hidden></div>
     <header class="site-header">
         <div class="header-inner">
             <nav class="header-navigation" aria-label="Paginanavigatie">
@@ -29,6 +48,10 @@
                 <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
             </nav>
             <p class="header-label">Negatieve getallen</p>
+            <div class="header-actions">
+                <button class="help-tab" id="help-tab" type="button" aria-controls="app-help-panel" aria-expanded="false">App-uitleg</button>
+                <a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeZSQgIsTa2U7tpUhI7RBcHPB8kOdfjOD8bzc60AQ_4Vd99sQ/viewform?usp=pp_url&amp;entry.747592377=Negatieve%20getallen%20optellen" target="_blank" rel="noopener noreferrer" aria-label="Feedback geven (opent in een nieuw tabblad)">Feedback</a>
+            </div>
         </div>
     </header>
 

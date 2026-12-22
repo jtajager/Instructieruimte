@@ -15,6 +15,8 @@
     --natuurkunde-tekst-gedempt: #5c7062;
     --natuurkunde-knop-licht-tekst: #294d25;
     --natuurkunde-knop-donker: #3e6954;
+    --natuurkunde-waarschuwing: #a85738;
+    --natuurkunde-waarschuwing-donker: #87432d;
     --natuurkunde-rand: #e6e9e3;
     --natuurkunde-rand-opdrachtvak: #dfe7d9;
     --natuurkunde-rand-uitleg: #cbdcc2;
@@ -26,7 +28,40 @@
     --natuurkunde-schaduw-knoppenbalk: rgb(23 43 58 / 8%);
     --natuurkunde-schaduw-home-kaart: rgb(23 43 58 / 4%);
     --natuurkunde-schaduw-home-hover: rgb(23 43 58 / 9%);
+    --natuurkunde-schaduw-uitlegpaneel: rgb(23 43 58 / 18%);
+    --natuurkunde-uitleg-waas: rgb(16 87 68 / 18%);
     --natuurkunde-knop-uitgeschakeld-dekking: 0.55;
+}
+
+.help-tab {
+    border-color: var(--natuurkunde-knop-donker);
+    background: var(--natuurkunde-knop-donker);
+    color: var(--natuurkunde-wit);
+}
+
+.help-tab:focus-visible,
+.app-help-close:focus-visible {
+    outline-color: var(--natuurkunde-accent);
+}
+
+.app-help-panel {
+    border-color: var(--natuurkunde-rand-uitleg);
+    background: var(--natuurkunde-wit);
+    box-shadow: -12px 0 32px var(--natuurkunde-schaduw-uitlegpaneel);
+}
+
+.app-help-close {
+    border-color: var(--natuurkunde-rand-knop-licht);
+    background: var(--natuurkunde-uitleg);
+    color: var(--natuurkunde-knop-licht-tekst);
+}
+
+.app-help-panel p {
+    color: var(--natuurkunde-tekst-lopend);
+}
+
+.app-help-backdrop {
+    background: var(--natuurkunde-uitleg-waas);
 }
 
 .header-label {

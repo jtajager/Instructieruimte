@@ -13,11 +13,31 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
     <link rel="stylesheet" href="../../../Gedeeld/toetsenbord.css">
+    <link rel="stylesheet" href="../Gedeeld/uitlegpaneel.css">
+    <link rel="stylesheet" href="../../../Gedeeld/feedback.css">
     <script defer src="../../../Gedeeld/js/toetsenbord.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script defer src="script.js"></script>
+    <script defer src="../Gedeeld/uitlegpaneel.js"></script>
 </head>
 <body>
+    <aside class="app-help-panel" id="app-help-panel" role="dialog" aria-modal="true" aria-labelledby="app-help-title" aria-hidden="true" inert>
+        <div class="app-help-heading">
+            <h2 id="app-help-title">App-uitleg: de balansmethode</h2>
+            <button class="app-help-close" id="app-help-close" type="button" aria-label="App-uitleg sluiten">×</button>
+        </div>
+        <p>Los een lineaire vergelijking op door beide kanten steeds in evenwicht te houden.</p>
+        <h3>Zo werkt het</h3>
+        <ol>
+            <li>Voer een vergelijking in met x, getallen, plus- en mintekens en een gelijkteken. Kies <strong>Los op</strong>.</li>
+            <li>Maak x aan één kant vrij. Trek bijvoorbeeld aan beide kanten dezelfde x-term af.</li>
+            <li>Haal daarna de losse getallen weg door aan beide kanten dezelfde bewerking uit te voeren.</li>
+            <li>Deel ten slotte beide kanten door het getal voor x. Zo vind je de waarde van x.</li>
+            <li>Volg de uitleg met <strong>Volgende stap</strong> en <strong>Vorige</strong>. Kies <strong>Nieuwe opdracht</strong> om een andere vergelijking te oefenen.</li>
+        </ol>
+        <p>De kern van de balansmethode: wat je aan de ene kant doet, doe je ook aan de andere kant.</p>
+    </aside>
+    <div class="app-help-backdrop" id="app-help-backdrop" hidden></div>
     <header class="site-header">
         <div class="header-inner">
             <nav class="header-navigation" aria-label="Paginanavigatie">
@@ -28,6 +48,10 @@
                 <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
             </nav>
             <h1 class="header-label" id="page-title">De balansmethode</h1>
+            <div class="header-actions">
+                <button class="help-tab" id="help-tab" type="button" aria-controls="app-help-panel" aria-expanded="false">App-uitleg</button>
+                <a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeZSQgIsTa2U7tpUhI7RBcHPB8kOdfjOD8bzc60AQ_4Vd99sQ/viewform?usp=pp_url&amp;entry.747592377=De%20balansmethode" target="_blank" rel="noopener noreferrer" aria-label="Feedback geven (opent in een nieuw tabblad)">Feedback</a>
+            </div>
         </div>
     </header>
 

@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../Gedeeld/indeling.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../Gedeeld/navigation.css">
+    <link rel="stylesheet" href="../../Gedeeld/feedback.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
@@ -26,6 +27,9 @@
                 <a class="instructieruimte-link" href="../../index.html">Instructieruimte</a>
             </nav>
             <p class="header-label">Beweging in beeld</p>
+            <div class="header-actions">
+                <a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeZSQgIsTa2U7tpUhI7RBcHPB8kOdfjOD8bzc60AQ_4Vd99sQ/viewform?usp=pp_url&amp;entry.747592377=Van%20beweging%20naar%20diagram" target="_blank" rel="noopener noreferrer" aria-label="Feedback geven (opent in een nieuw tabblad)">Feedback</a>
+            </div>
         </div>
     </header>
 
@@ -45,9 +49,9 @@
                 </div>
                 <div>
                     <h3>Bijpassend tussendoel · Kracht en beweging</h3>
-                    <p>Eenparige beweging onderscheiden van versnelde en vertraagde beweging en dit toelichten met x-t-diagrammen.</p>
+                    <p>Eenparige beweging onderscheiden van versnelde en vertraagde beweging en dit toelichten met (s,t)-diagrammen.</p>
                 </div>
-                <p class="learning-goals-application">In deze app onderzoek je hoe de beweging van een auto zichtbaar wordt in x-t-, v-t- en a-t-diagrammen.</p>
+                <p class="learning-goals-application">In deze app onderzoek je hoe de beweging van een auto zichtbaar wordt in (s,t)-, (v,t)- en (a,t)-diagrammen.</p>
             </div>
         </section>
 
@@ -98,9 +102,9 @@
                     </div>
                     <fieldset class="diagram-toggles">
                         <legend>Diagrammen</legend>
-                        <label><input id="show-position" type="checkbox" checked> x-t-diagram</label>
-                        <label><input id="show-velocity" type="checkbox" checked> v-t-diagram</label>
-                        <label><input id="show-acceleration" type="checkbox" checked> a-t-diagram</label>
+                        <label><input id="show-position" type="checkbox" checked> (s,t)-diagram</label>
+                        <label><input id="show-velocity" type="checkbox" checked> (v,t)-diagram</label>
+                        <label><input id="show-acceleration" type="checkbox" checked> (a,t)-diagram</label>
                     </fieldset>
                     <div class="playback-controls" aria-label="Afspelen en opnieuw beginnen">
                         <button class="button button-primary" id="start-button" type="button" aria-label="Start" aria-pressed="false">
@@ -136,38 +140,38 @@
                     <div class="diagram-grid" id="diagram-grid" data-visible-count="3">
                         <section class="diagram-card" id="position-diagram" aria-labelledby="position-title">
                             <div class="panel-heading">
-                                <h2 id="position-title">x-t-diagram</h2>
+                                <h2 id="position-title">(s,t)-diagram</h2>
                                 <div class="diagram-readouts" aria-label="Actuele tijd en plaats" aria-live="polite" aria-atomic="true">
                                     <div class="diagram-readout diagram-readout-time"><span>Tijd</span><strong class="time-value">0,0 <span>s</span></strong></div>
                                     <div class="diagram-readout diagram-readout-position" id="position-readout"><span>Plaats</span><strong id="position-value">0,0 <span>m</span></strong></div>
                                 </div>
                             </div>
                             <div class="chart-container">
-                                <canvas id="position-chart" role="img" aria-label="Live x-t-diagram: t (s) op de horizontale as en s (m) op de verticale as"></canvas>
+                                <canvas id="position-chart" role="img" aria-label="Live (s,t)-diagram: t (s) op de horizontale as en s (m) op de verticale as"></canvas>
                             </div>
                         </section>
                         <section class="diagram-card" id="velocity-diagram" aria-labelledby="velocity-title">
                             <div class="panel-heading">
-                                <h2 id="velocity-title">v-t-diagram</h2>
+                                <h2 id="velocity-title">(v,t)-diagram</h2>
                                 <div class="diagram-readouts" aria-label="Actuele tijd en snelheid" aria-live="polite" aria-atomic="true">
                                     <div class="diagram-readout diagram-readout-time"><span>Tijd</span><strong class="time-value">0,0 <span>s</span></strong></div>
                                     <div class="diagram-readout diagram-readout-velocity" id="velocity-readout"><span>Snelheid</span><strong id="velocity-value">8,0 <span>m/s</span></strong></div>
                                 </div>
                             </div>
                             <div class="chart-container">
-                                <canvas id="velocity-chart" role="img" aria-label="Live v-t-diagram: t (s) op de horizontale as en v (m/s) op de verticale as"></canvas>
+                                <canvas id="velocity-chart" role="img" aria-label="Live (v,t)-diagram: t (s) op de horizontale as en v (m/s) op de verticale as"></canvas>
                             </div>
                         </section>
                         <section class="diagram-card" id="acceleration-diagram" aria-labelledby="acceleration-title">
                             <div class="panel-heading">
-                                <h2 id="acceleration-title">a-t-diagram</h2>
+                                <h2 id="acceleration-title">(a,t)-diagram</h2>
                                 <div class="diagram-readouts" aria-label="Actuele tijd en versnelling" aria-live="polite" aria-atomic="true">
                                     <div class="diagram-readout diagram-readout-time"><span>Tijd</span><strong class="time-value">0,0 <span>s</span></strong></div>
                                     <div class="diagram-readout diagram-readout-acceleration" id="acceleration-readout"><span>Versnelling</span><strong id="acceleration-value">0,0 <span>m/s²</span></strong></div>
                                 </div>
                             </div>
                             <div class="chart-container">
-                                <canvas id="acceleration-chart" role="img" aria-label="Live a-t-diagram: t (s) op de horizontale as en a (m/s²) op de verticale as"></canvas>
+                                <canvas id="acceleration-chart" role="img" aria-label="Live (a,t)-diagram: t (s) op de horizontale as en a (m/s²) op de verticale as"></canvas>
                             </div>
                         </section>
                     </div>

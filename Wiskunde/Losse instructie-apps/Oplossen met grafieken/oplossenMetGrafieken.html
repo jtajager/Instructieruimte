@@ -11,11 +11,30 @@
     <link rel="stylesheet" href="../Gedeeld/kleuren.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../../Gedeeld/navigation.css">
+    <link rel="stylesheet" href="../Gedeeld/uitlegpaneel.css">
+    <link rel="stylesheet" href="../../../Gedeeld/feedback.css">
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
     <script src="script.js" defer></script>
+    <script defer src="../Gedeeld/uitlegpaneel.js"></script>
 </head>
 <body>
+    <aside class="app-help-panel" id="app-help-panel" role="dialog" aria-modal="true" aria-labelledby="app-help-title" aria-hidden="true" inert>
+        <div class="app-help-heading">
+            <h2 id="app-help-title">App-uitleg: oplossen met grafieken</h2>
+            <button class="app-help-close" id="app-help-close" type="button" aria-label="App-uitleg sluiten">×</button>
+        </div>
+        <p>Vergelijk twee lineaire verbanden met formules en grafieken. Het snijpunt laat zien wanneer de verbanden dezelfde uitkomst hebben.</p>
+        <h3>Zo werkt het</h3>
+        <ol>
+            <li>Vul een context en twee lineaire formules in. Kies <strong>Werk opdracht bij</strong> om de grafiek te vernieuwen.</li>
+            <li>Gebruik de tabel om waarden voor formule A en B te berekenen en met elkaar te vergelijken.</li>
+            <li>Kies <strong>Punten A</strong> of <strong>Punten B</strong>, plaats punten in het assenstelsel en teken daarna de rechte lijn.</li>
+            <li>Zoek waar de lijnen elkaar snijden. Daar zijn de uitkomsten van beide formules gelijk.</li>
+        </ol>
+        <p>Let op wat de assen voorstellen en gebruik de context om het snijpunt in woorden uit te leggen.</p>
+    </aside>
+    <div class="app-help-backdrop" id="app-help-backdrop" hidden></div>
     <header class="site-header">
         <div class="header-inner">
             <nav class="header-navigation" aria-label="Paginanavigatie">
@@ -26,6 +45,10 @@
                 <a class="instructieruimte-link" href="../../../index.html">Instructieruimte</a>
             </nav>
             <p class="header-label">Oplossen met grafieken</p>
+            <div class="header-actions">
+                <button class="help-tab" id="help-tab" type="button" aria-controls="app-help-panel" aria-expanded="false">App-uitleg</button>
+                <a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeZSQgIsTa2U7tpUhI7RBcHPB8kOdfjOD8bzc60AQ_4Vd99sQ/viewform?usp=pp_url&amp;entry.747592377=Oplossen%20met%20grafieken" target="_blank" rel="noopener noreferrer" aria-label="Feedback geven (opent in een nieuw tabblad)">Feedback</a>
+            </div>
         </div>
     </header>
 

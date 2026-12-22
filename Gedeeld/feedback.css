@@ -1,0 +1,82 @@
+.header-actions {
+    gap: 8px;
+}
+
+.feedback-link {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border: 1px solid var(--wiskunde-waarschuwing, var(--natuurkunde-waarschuwing));
+    border-radius: 9px;
+    background: var(--wiskunde-waarschuwing, var(--natuurkunde-waarschuwing));
+    color: var(--wiskunde-wit, var(--natuurkunde-wit));
+    font: 700 0.85rem var(--font-body, "DM Sans", Arial, sans-serif);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.feedback-link:hover {
+    border-color: var(--wiskunde-waarschuwing-donker, var(--natuurkunde-waarschuwing-donker));
+    background: var(--wiskunde-waarschuwing-donker, var(--natuurkunde-waarschuwing-donker));
+}
+
+.feedback-link:focus-visible {
+    outline: 3px solid var(--wiskunde-focus, var(--natuurkunde-focus));
+    outline-offset: 3px;
+}
+
+.home-header {
+    position: relative;
+}
+
+.home-header > .feedback-link {
+    position: absolute;
+    right: 0;
+}
+
+@media (max-width: 700px) {
+    .site-header .header-inner:has(.header-actions .feedback-link) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "navigation" "title" "actions";
+        gap: 8px;
+        padding-block: 12px;
+    }
+
+    .site-header .header-inner:has(.header-actions .feedback-link) .header-navigation {
+        grid-area: navigation;
+        justify-content: center;
+    }
+
+    .site-header .header-inner:has(.header-actions .feedback-link) .header-label {
+        grid-area: title;
+        margin: 0;
+        text-align: center;
+    }
+
+    .site-header .header-inner:has(.header-actions .feedback-link) .header-actions {
+        grid-area: actions;
+        justify-self: center;
+    }
+
+    @media (max-width: 600px) {
+        .site-header .home-header {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-block: 12px;
+        }
+
+        .home-header > .feedback-link,
+        .home-header > .brand,
+        .home-header > .header-instructieruimte {
+            position: static;
+            transform: none;
+        }
+
+        .home-header > .header-instructieruimte {
+            align-self: flex-start;
+        }
+    }
+}
